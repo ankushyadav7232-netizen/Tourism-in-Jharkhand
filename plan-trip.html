@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Your Trip &amp; Route Planner | Smart Tourism Jharkhand</title>
+
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+  <style>
+    .plan-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .plan-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .plan-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .control-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .control-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: #0f766e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .control-card label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .control-card select, .control-card input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+    .btn-action {
+      width: 100%;
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.9rem;
+    }
+    .btn-action:hover {
+      background: #115e59;
+    }
+    .btn-action.btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      margin-top: 8px;
+    }
+    .btn-action.btn-secondary:hover {
+      background: #e2e8f0;
+    }
+    #map {
+      height: 640px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="travel-top-bar">
+    <div class="container travel-top-bar-inner">
+      <div class="top-bar-left">
+        <a href="tel:1363" class="top-bar-link">📞 Tourist Helpline: 1363 / +91 94311 02345</a>
+        <a href="mailto:info@jharkhandtourism.gov.in" class="top-bar-link">✉️ info@jharkhandtourism.gov.in</a>
+      </div>
+      <div class="top-bar-right">
+        <span>🌿 Smart Itinerary &amp; Route Planner</span>
+        <span id="authNavSlotTop">
+          <a href="login.html" class="top-bar-link">👤 Login / Register</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-travel-header">
+    <div class="container">
+      <nav class="main-travel-nav">
+        <a href="index.html" class="travel-brand">
+          <div class="brand-emblem">🌿</div>
+          <div>
+            <div class="brand-title">Jharkhand Holidays</div>
+            <div class="brand-subtitle">Smart Eco &amp; Cultural Tourism</div>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          ☰
+        </button>
+
+        <ul class="travel-nav-menu" id="travelNavMenu">
+          <li class="travel-nav-item"><a href="index.html">Home</a></li>
+          <li class="travel-nav-item"><a href="destinations.html">Destinations</a></li>
+          <li class="travel-nav-item"><a href="packages.html">Tour Packages</a></li>
+          <li class="travel-nav-item"><a href="hotels.html">Hotels</a></li>
+          <li class="travel-nav-item"><a href="restaurants.html">Restaurants</a></li>
+          <li class="travel-nav-item"><a href="plan-trip.html" class="active">Plan Your Trip</a></li>
+          <li class="travel-nav-item"><a href="about.html">About Us</a></li>
+          <li class="travel-nav-item"><a href="contact.html">Contact</a></li>
+          <li class="travel-nav-item" id="authNavSlotMain">
+            <a href="login.html" class="btn btn-dark" style="color: #ffffff; padding: 6px 16px; font-size: 0.85rem;">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section style="background: linear-gradient(rgba(15, 23, 42, 0.72), rgba(15, 118, 110, 0.8)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&auto=format&fit=crop') center/cover no-repeat; padding: 48px 0; color: #ffffff; text-align: center;">
+    <div class="container">
+      <div style="display: inline-block; background: rgba(254, 240, 138, 0.2); border: 1px solid #fde047; color: #fde047; padding: 4px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px;">
+        🗺️ Smart Interactive Travel Planner
+      </div>
+      <h1 style="font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 800; margin: 0 0 10px; color: #ffffff;">
+        Plan Your Custom Trip
+      </h1>
+      <p style="max-width: 680px; margin: 0 auto; color: #cbd5e1; font-size: 1rem;">
+        Map out turn-by-turn road routes, discover attractions within 30 km, and explore curated travel itineraries across Jharkhand.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Trip Planning Content -->
+  <main class="container" style="padding: 24px 0 60px;">
+    <div class="plan-layout">
+      <!-- Left Sidebar Controls -->
+      <aside class="plan-sidebar">
+        <!-- Turn-by-Turn Route Planner -->
+        <div class="control-card">
+          <h3>🚗 Turn-by-Turn Route Planner</h3>
+          <p style="font-size: 0.82rem; color: #64748b; margin: 0 0 10px;">
+            Calculate real driving distances, travel times, and road turns across Jharkhand.
+          </p>
+
+          <label for="routeStart">Start Destination:</label>
+          <select id="routeStart"></select>
+
+          <label for="routeEnd">End Destination:</label>
+          <select id="routeEnd"></select>
+
+          <button type="button" class="btn-action" onclick="calculateRoute()">
+            🛣️ Calculate Road Route
+          </button>
+          <button type="button" class="btn-action btn-secondary" onclick="clearRoute()">
+            ✕ Clear Driving Route
+          </button>
+
+          <div style="margin-top: 14px; font-size: 0.82rem; font-weight: 600; color: #475569;">
+            Popular Scenic Circuits:
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+            <button type="button" class="btn-action btn-secondary" style="margin-top:0; font-size:0.8rem; text-align:left;" onclick="loadPresetRoute(1, 2)">
+              🌊 Ranchi ➔ Hundru Falls Circuit
+            </button>
+            <button type="button" class="btn-action btn-secondary" style="margin-top:0; font-size:0.8rem; text-align:left;" onclick="loadPresetRoute(1, 4)">
+              🌅 Ranchi ➔ Netarhat Sunset Plateau
+            </button>
+            <button type="button" class="btn-action btn-secondary" style="margin-top:0; font-size:0.8rem; text-align:left;" onclick="loadPresetRoute(4, 5)">
+              🐅 Netarhat ➔ Betla Wildlife Safari
+            </button>
+          </div>
+        </div>
+
+        <!-- Near-Me Radius Filter -->
+        <div class="control-card">
+          <h3>📍 Near Me Radius Filter</h3>
+          <p style="font-size: 0.82rem; color: #64748b; margin: 0 0 10px;">
+            Find tourist attractions within your vicinity using GPS and live distance calculation.
+          </p>
+
+          <label for="radiusKm">Search Radius:</label>
+          <select id="radiusKm">
+            <option value="30" selected>Within 30 km (Recommended)</option>
+            <option value="50">Within 50 km</option>
+            <option value="100">Within 100 km</option>
+          </select>
+
+          <button type="button" class="btn-action" onclick="findNearMe()">
+            🎯 Find Attractions Near Me
+          </button>
+          <button type="button" class="btn-action btn-secondary" onclick="simulateNearRanchi()">
+            🔄 Test from Ranchi Hub (30 km)
+          </button>
+
+          <div id="nearbyResults" style="display:none; margin-top: 12px; max-height: 200px; overflow-y: auto; font-size: 0.85rem;"></div>
+        </div>
+
+        <!-- AI Recommendations Card -->
+        <div class="control-card" style="background: #f0fdfa; border-color: #99f6e4;">
+          <h3 style="color: #0f766e; border-color: #ccfbf1;">✨ Need a Guided Package?</h3>
+          <p style="font-size: 0.85rem; color: #334155; margin: 0 0 12px;">
+            Let our local tribal experts handle accommodation, private car transfers, and sightseeing for you.
+          </p>
+          <a href="packages.html" class="btn btn-dark" style="display: block; text-align: center; font-size: 0.85rem; text-decoration: none;">
+            Browse All Tour Packages ➔
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Column: Interactive Map -->
+      <div>
+        <div id="map"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Public Footer -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-columns-grid">
+        <div class="footer-col">
+          <div class="footer-brand">🌿 Jharkhand Holidays</div>
+          <p>
+            Official Smart Digital Platform promoting eco and cultural tourism across Jharkhand's waterfalls, sal forests, and sacred heritage.
+          </p>
+          <div style="color: #cbd5e1; font-size: 0.85rem; margin-top: 12px;">
+            📞 24/7 Helpline: <strong>1363</strong> / <strong>+91 94311 02345</strong>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Public Services</h4>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="hotels.html">Verified Hotels</a></li>
+            <li><a href="restaurants.html">Restaurants &amp; Dining</a></li>
+            <li><a href="plan-trip.html">Plan Your Trip</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Emergency &amp; Support</h4>
+          <ul>
+            <li>Tourist Police: 1363</li>
+            <li>Emergency SOS: 112</li>
+            <li>Ambulance: 108</li>
+            <li>Email: info@jharkhandtourism.gov.in</li>
+            <li><a href="contact.html">Contact Support ➔</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Responsible Travel</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 12px;">
+            Support rural tribal Self-Help Groups and preserve our sacred sal groves. Zero single-use plastic.
+          </p>
+          <a href="about.html" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+            About Our Mission ➔
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div>© 2026 Smart Tourism Jharkhand Initiative • Vocal for Local • All Rights Reserved</div>
+        <a href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" style="color: #38bdf8; text-decoration: none;">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API_BASE = "http://127.0.0.1:3000";
+    var map, routingControl, markers = [];
+    var destinations = [];
+
+    // Mobile nav toggle
+    document.getElementById("mobileNavToggle").addEventListener("click", function() {
+      document.getElementById("travelNavMenu").classList.toggle("mobile-open");
+    });
+
+    document.querySelectorAll(".travel-nav-item a").forEach(function(link) {
+      link.addEventListener("click", function() {
+        document.getElementById("travelNavMenu").classList.remove("mobile-open");
+      });
+    });
+
+    function setupSession() {
+      var raw = localStorage.getItem("user");
+      var user = null;
+      try { user = raw ? JSON.parse(raw) : null; } catch (_e) {}
+
+      if (user && user.name) {
+        var top = document.getElementById("authNavSlotTop");
+        if (top) top.innerHTML = '<span style="color:#fde047; font-weight:700;">👤 ' + user.name + '</span>';
+        var main = document.getElementById("authNavSlotMain");
+        if (main) {
+          main.innerHTML = '<div class="nav-user-badge"><span>👤 ' + user.name + '</span><button type="button" class="nav-logout-btn" onclick="logoutUser()">Logout</button></div>';
+        }
+      }
+    }
+
+    window.logoutUser = function() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.reload();
+    };
+
+    function initMap() {
+      map = L.map("map").setView([23.6102, 85.2799], 8);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+
+      loadDestinations();
+    }
+
+    async function loadDestinations() {
+      try {
+        var res = await fetch(API_BASE + "/api/destinations");
+        destinations = await res.json();
+
+        var startSel = document.getElementById("routeStart");
+        var endSel = document.getElementById("routeEnd");
+
+        startSel.innerHTML = "";
+        endSel.innerHTML = "";
+
+        destinations.forEach(function(d, index) {
+          var opt1 = document.createElement("option");
+          opt1.value = d.id;
+          opt1.textContent = d.name + " (" + d.district + ")";
+          startSel.appendChild(opt1);
+
+          var opt2 = document.createElement("option");
+          opt2.value = d.id;
+          opt2.textContent = d.name + " (" + d.district + ")";
+          if (index === 1) opt2.selected = true;
+          endSel.appendChild(opt2);
+
+          // Add marker
+          if (d.lat && d.lng) {
+            var marker = L.marker([d.lat, d.lng]).addTo(map);
+            marker.bindPopup(
+              '<div style="font-family:sans-serif; min-width:180px;">' +
+                '<h4 style="margin:0 0 4px; color:#0f766e;">' + d.name + '</h4>' +
+                '<p style="margin:0 0 6px; font-size:0.8rem; color:#475569;">' + (d.category || "Sightseeing") + ' • ' + d.district + '</p>' +
+                '<a href="destination-details.html?id=' + d.id + '" style="font-size:0.82rem; color:#0f766e; font-weight:700; text-decoration:none;">View Destination ➔</a>' +
+              '</div>'
+            );
+            markers.push(marker);
+          }
+        });
+      } catch (err) {
+        console.error("Map data load error:", err);
+      }
+    }
+
+    window.calculateRoute = function() {
+      var sId = parseInt(document.getElementById("routeStart").value, 10);
+      var eId = parseInt(document.getElementById("routeEnd").value, 10);
+
+      var start = destinations.find(function(d) { return d.id === sId; });
+      var end = destinations.find(function(d) { return d.id === eId; });
+
+      if (!start || !end || !start.lat || !end.lat) {
+        alert("Please select valid start and end destinations.");
+        return;
+      }
+
+      if (routingControl) map.removeControl(routingControl);
+
+      routingControl = L.Routing.control({
+        waypoints: [
+          L.latLng(start.lat, start.lng),
+          L.latLng(end.lat, end.lng)
+        ],
+        router: L.Routing.osrmv1({ serviceUrl: "https://router.project-osrm.org/route/v1" }),
+        lineOptions: { styles: [{ color: "#0f766e", weight: 5, opacity: 0.85 }] },
+        routeWhileDragging: false,
+        addWaypoints: false
+      }).addTo(map);
+    };
+
+    window.clearRoute = function() {
+      if (routingControl) {
+        map.removeControl(routingControl);
+        routingControl = null;
+      }
+    };
+
+    window.loadPresetRoute = function(sId, eId) {
+      document.getElementById("routeStart").value = sId;
+      document.getElementById("routeEnd").value = eId;
+      calculateRoute();
+    };
+
+    function getDistanceKm(lat1, lon1, lat2, lon2) {
+      var R = 6371;
+      var dLat = (lat2 - lat1) * Math.PI / 180;
+      var dLon = (lon2 - lon1) * Math.PI / 180;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    window.findNearMe = function() {
+      if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        filterNearby(pos.coords.latitude, pos.coords.longitude);
+      }, function() {
+        alert("Could not detect GPS. Using Ranchi Hub as fallback location.");
+        simulateNearRanchi();
+      });
+    };
+
+    window.simulateNearRanchi = function() {
+      filterNearby(23.3441, 85.3096);
+    };
+
+    function filterNearby(userLat, userLng) {
+      var maxKm = parseFloat(document.getElementById("radiusKm").value);
+      var resultsEl = document.getElementById("nearbyResults");
+      resultsEl.style.display = "block";
+
+      var nearby = [];
+      destinations.forEach(function(d) {
+        if (d.lat && d.lng) {
+          var dist = getDistanceKm(userLat, userLng, d.lat, d.lng);
+          if (dist <= maxKm) {
+            nearby.push({ dest: d, dist: dist.toFixed(1) });
+          }
+        }
+      });
+
+      if (!nearby.length) {
+        resultsEl.innerHTML = '<p style="color:#64748b;">No attractions found within ' + maxKm + ' km of this location.</p>';
+      } else {
+        resultsEl.innerHTML = 
+          '<div style="font-weight:700; color:#0f766e; margin-bottom:6px;">Found ' + nearby.length + ' attractions:</div>' +
+          nearby.map(function(item) {
+            return (
+              '<div style="padding:6px 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between;">' +
+                '<span><strong>' + item.dest.name + '</strong> (' + item.dest.district + ')</span>' +
+                '<span style="color:#0f766e; font-weight:700;">' + item.dist + ' km</span>' +
+              '</div>'
+            );
+          }).join("");
+      }
+
+      map.setView([userLat, userLng], 10);
+    }
+
+    setupSession();
+    initMap();
+  </script>
+</body>
+</html>

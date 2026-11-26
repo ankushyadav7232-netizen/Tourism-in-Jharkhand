@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tourist Registration - Smart Tourism Jharkhand</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page-body">
+  <div class="auth-container">
+    <h2>Create Account</h2>
+    <p class="subtitle">Join Jharkhand Tourism for custom plans & bookings</p>
+
+    <form id="registerForm" class="auth-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Ankush Kumar" required autocomplete="name">
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Create a strong password" required autocomplete="new-password">
+
+      <button type="submit" class="auth-btn" id="regSubmitBtn">Register Now</button>
+    </form>
+
+    <p id="message" class="auth-message"></p>
+
+    <div class="auth-footer">
+      <p>Already have an account? <a href="login.html">Sign in</a></p>
+      <p style="margin-top: 10px;"><a href="index.html">← Back to Main Website</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const messageEl = document.getElementById("message");
+      const submitBtn = document.getElementById("regSubmitBtn");
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!name || !email || !password) {
+        messageEl.textContent = "Please fill in all fields.";
+        messageEl.className = "auth-message error";
+        return;
+      }
+
+      messageEl.textContent = "Creating your account...";
+      messageEl.className = "auth-message";
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch("/api/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          messageEl.textContent = "Registration successful! Redirecting...";
+          messageEl.className = "auth-message success";
+
+          // Save JWT token and user info
+          if (data.token && data.user) {
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("user", JSON.stringify(data.user));
+          }
+
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 800);
+        } else {
+          messageEl.textContent = data.message || "Registration failed. Try again.";
+          messageEl.className = "auth-message error";
+          submitBtn.disabled = false;
+        }
+      } catch (error) {
+        console.error("Register fetch error:", error);
+        messageEl.textContent = "Server connection error. Make sure backend is running.";
+        messageEl.className = "auth-message error";
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

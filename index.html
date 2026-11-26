@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jharkhand Tourism | Smart Eco &amp; Cultural Tourism Platform</title>
+  
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <!-- ========================================================
+       1. PUBLIC NAVBAR WITH BRANDING & NAVIGATION LINKS
+       ======================================================== -->
+  <!-- Top Info Bar -->
+  <div class="travel-top-bar">
+    <div class="container travel-top-bar-inner">
+      <div class="top-bar-left">
+        <a href="tel:1363" class="top-bar-link">📞 Tourist Helpline: 1363 / +91 94311 02345</a>
+        <a href="mailto:info@jharkhandtourism.gov.in" class="top-bar-link">✉️ info@jharkhandtourism.gov.in</a>
+      </div>
+      <div class="top-bar-right">
+        <span>🌿 Official Smart Tourism Portal of Jharkhand</span>
+        <span id="authNavSlotTop">
+          <a href="login.html" class="top-bar-link">👤 Login / Register</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-travel-header">
+    <div class="container">
+      <nav class="main-travel-nav">
+        <a href="index.html" class="travel-brand">
+          <div class="brand-emblem">🌿</div>
+          <div>
+            <div class="brand-title">Jharkhand Holidays</div>
+            <div class="brand-subtitle">Smart Eco &amp; Cultural Tourism</div>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          ☰
+        </button>
+
+        <ul class="travel-nav-menu" id="travelNavMenu">
+          <li class="travel-nav-item"><a href="index.html" class="active">Home</a></li>
+          <li class="travel-nav-item"><a href="destinations.html">Destinations</a></li>
+          <li class="travel-nav-item"><a href="packages.html">Tour Packages</a></li>
+          <li class="travel-nav-item"><a href="hotels.html">Hotels</a></li>
+          <li class="travel-nav-item"><a href="restaurants.html">Restaurants</a></li>
+          <li class="travel-nav-item"><a href="plan-trip.html">Plan Your Trip</a></li>
+          <li class="travel-nav-item"><a href="about.html">About Us</a></li>
+          <li class="travel-nav-item"><a href="contact.html">Contact</a></li>
+          <li class="travel-nav-item" id="authNavSlotMain">
+            <a href="login.html" class="btn btn-dark" style="color: #ffffff; padding: 6px 16px; font-size: 0.85rem;">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================
+         2. TOURISM HERO SECTION WITH SEARCH PANEL
+         ======================================================== -->
+    <section class="travel-hero">
+      <div class="travel-hero-inner">
+        <div class="travel-hero-content">
+          <span class="hero-subtag">🌿 Land of Forests, Waterfalls &amp; Ancient Cultures</span>
+          <h1 class="hero-main-title">Discover the Hidden Beauty of Jharkhand</h1>
+          <p class="hero-description">
+            Explore breathtaking waterfalls, lush forests, rich culture, and unforgettable experiences across India's green heartland.
+          </p>
+          <div class="hero-action-buttons">
+            <a href="destinations.html" class="btn btn-hero-primary">Explore Destinations</a>
+            <a href="packages.html" class="btn btn-hero-secondary">Explore Tour Packages</a>
+          </div>
+        </div>
+
+        <!-- Integrated Destination Search Bar -->
+        <div class="travel-search-box">
+          <form id="heroHolidaySearchForm" onsubmit="handleHeroSearch(event)">
+            <div class="search-fields-grid">
+              <!-- Destination -->
+              <div class="search-field-item">
+                <label for="heroDestSelect">📍 Where to Go?</label>
+                <select id="heroDestSelect">
+                  <option value="">All Destinations</option>
+                  <option value="Ranchi">Ranchi &amp; Waterfalls</option>
+                  <option value="Netarhat">Netarhat Plateau</option>
+                  <option value="Betla">Betla National Park</option>
+                  <option value="Deoghar">Deoghar Pilgrimage</option>
+                  <option value="Ramgarh">Patratu Valley</option>
+                  <option value="Parasnath">Parasnath Hills</option>
+                  <option value="Hazaribagh">Hazaribagh Sanctuary</option>
+                  <option value="Jamshedpur">Jamshedpur &amp; Lakes</option>
+                </select>
+              </div>
+
+              <!-- Travel Date -->
+              <div class="search-field-item">
+                <label for="heroTravelDate">📅 Travel Date</label>
+                <input type="date" id="heroTravelDate">
+              </div>
+
+              <!-- Number of Travellers -->
+              <div class="search-field-item">
+                <label for="heroTravellersCount">👥 Travellers</label>
+                <select id="heroTravellersCount">
+                  <option value="1">1 Solo Traveller</option>
+                  <option value="2" selected>2 Adults (Couple)</option>
+                  <option value="4">4 Travellers (Family)</option>
+                  <option value="6">6+ Travellers (Group)</option>
+                </select>
+              </div>
+
+              <!-- Search Button -->
+              <div class="search-field-item search-btn-wrap">
+                <button type="submit" class="btn-search-holidays">
+                  🔍 Search Destinations
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         3. BRIEF INTRODUCTION TO JHARKHAND TOURISM
+         ======================================================== -->
+    <section class="intro-strip">
+      <div class="container">
+        <div class="intro-grid">
+          <div>
+            <span style="color: #0f766e; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+              Welcome to Jharkhand
+            </span>
+            <h2 style="font-size: clamp(1.8rem, 2.8vw, 2.4rem); color: #0f766e; margin: 8px 0 16px; line-height: 1.25;">
+              The Land of Sacred Forests, Cascades &amp; Living Tribal Heritage
+            </h2>
+            <p style="color: #475569; font-size: 1rem; line-height: 1.7; margin-bottom: 14px;">
+              Nestled on the Chota Nagpur plateau, Jharkhand is endowed with over 29% forest cover, thundering waterfalls, and wildlife sanctuaries where tigers, elephants, and leopards roam free.
+            </p>
+            <p style="color: #475569; font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px;">
+              Our <strong>Smart Tourism Platform</strong> bridges modern travel technology with authentic indigenous traditions—allowing you to discover hidden cascades, reserve certified eco-resorts, savor regional cuisine, and support local tribal cooperatives.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a href="about.html" class="btn btn-dark" style="font-size: 0.88rem; padding: 10px 20px;">Read Our Story ➔</a>
+              <a href="plan-trip.html" class="btn btn-secondary" style="font-size: 0.88rem; padding: 10px 20px;">Plan Your Route</a>
+            </div>
+          </div>
+
+          <!-- Highlight Stats Box -->
+          <div class="intro-stats">
+            <div class="intro-stat-box">
+              <div class="intro-stat-num">29%+</div>
+              <div class="intro-stat-label">Pristine Sal Forest Cover</div>
+            </div>
+            <div class="intro-stat-box">
+              <div class="intro-stat-num">30+</div>
+              <div class="intro-stat-label">Majestic Waterfalls</div>
+            </div>
+            <div class="intro-stat-box">
+              <div class="intro-stat-num">32+</div>
+              <div class="intro-stat-label">Indigenous Tribal Traditions</div>
+            </div>
+            <div class="intro-stat-box">
+              <div class="intro-stat-num">100%</div>
+              <div class="intro-stat-label">Verified Eco-Stays &amp; Guides</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. OUR SERVICES SECTION (6 SERVICE CARDS)
+         ======================================================== -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <div class="travel-section-header">
+          <span class="section-badge">Platform Services</span>
+          <h2>Everything You Need for a Perfect Journey</h2>
+          <p>Explore our comprehensive digital tourism services designed for an authentic, sustainable experience.</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1: Tour Packages -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrap">🎒</div>
+              <h3>Curated Tour Packages</h3>
+              <p>
+                All-inclusive multi-day holiday packages with verified hotels, private chauffeur cabs, sightseeing, and local tribal guides.
+              </p>
+            </div>
+            <a href="packages.html" class="service-link">Browse Tour Packages ➔</a>
+          </div>
+
+          <!-- Service 2: Hotel Booking -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrap">🏨</div>
+              <h3>Hotel &amp; Resort Booking</h3>
+              <p>
+                Stay at verified eco-resorts, tranquil forest rest houses, and luxury city hotels with live room availability and instant PDF vouchers.
+              </p>
+            </div>
+            <a href="hotels.html" class="service-link">Find Hotels &amp; Stays ➔</a>
+          </div>
+
+          <!-- Service 3: Restaurant Discovery -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrap">🍲</div>
+              <h3>Restaurant Discovery</h3>
+              <p>
+                Taste authentic Jharkhand gastronomy including Dhuska, Litti Chokha, Rugda curries, and Deoghar Peda at verified regional dining spots.
+              </p>
+            </div>
+            <a href="restaurants.html" class="service-link">Discover Dining ➔</a>
+          </div>
+
+          <!-- Service 4: Itinerary Planning -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrap">🗺️</div>
+              <h3>Interactive Trip Planning</h3>
+              <p>
+                Map out turn-by-turn road routes with OSRM, find attractions within 30 km of your location, and explore scenic driving circuits.
+              </p>
+            </div>
+            <a href="plan-trip.html" class="service-link">Plan Your Route ➔</a>
+          </div>
+
+          <!-- Service 5: Eco-Tourism -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrap">🌿</div>
+              <h3>Eco-Tourism &amp; Treks</h3>
+              <p>
+                Immerse yourself in zero-plastic nature trails, sacred sal grove conservation, wildlife safaris, and pristine plateau viewpoints.
+              </p>
+            </div>
+            <a href="destinations.html" class="service-link">Explore Nature Spots ➔</a>
+          </div>
+
+          <!-- Service 6: Cultural Tourism -->
+          <div class="service-card">
+            <div>
+              <div class="service-icon-wrap">🎨</div>
+              <h3>Cultural &amp; Tribal Arts</h3>
+              <p>
+                Experience GI-tagged Sohrai and Khovar wall mural art, traditional Sarhul and Karma festivals, and artisan handicraft cooperatives.
+              </p>
+            </div>
+            <a href="about.html" class="service-link">Learn About Culture ➔</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         5. POPULAR DESTINATIONS SECTION (IMAGE CARDS PREVIEW)
+         ======================================================== -->
+    <section class="section" id="destinations-preview">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; margin-bottom: 24px; gap: 14px;">
+          <div>
+            <span class="section-badge">Top Destinations</span>
+            <h2 style="font-size: 2.1rem; color: #0f766e; margin: 6px 0;">Popular Destinations in Jharkhand</h2>
+            <p style="color: #64748b; margin: 0;">Unmissable waterfalls, sunset plateaus, and sacred cultural centers.</p>
+          </div>
+          <a href="destinations.html" class="btn btn-secondary" style="font-size: 0.88rem; padding: 9px 18px;">
+            View All Destinations ➔
+          </a>
+        </div>
+
+        <!-- Dynamic Destination Cards Grid -->
+        <div class="destinations-grid" id="homeDestinationsGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         6. FEATURED TOUR PACKAGES SECTION
+         ======================================================== -->
+    <section class="section section-alt" id="packages-preview">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; margin-bottom: 24px; gap: 14px;">
+          <div>
+            <span class="section-badge">Curated Holidays</span>
+            <h2 style="font-size: 2.1rem; color: #0f766e; margin: 6px 0;">Featured Jharkhand Holiday Packages</h2>
+            <p style="color: #64748b; margin: 0;">Carefully planned itineraries featuring private transport, stays, meals, and sightseeing.</p>
+          </div>
+          <a href="packages.html" class="btn btn-secondary" style="font-size: 0.88rem; padding: 9px 18px;">
+            Browse All Packages ➔
+          </a>
+        </div>
+
+        <!-- Dynamic Package Cards Grid -->
+        <div class="packages-grid" id="homePackagesGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         7. EXPLORE HOTELS & RESTAURANTS SECTION
+         ======================================================== -->
+    <section class="section" id="stays-dining">
+      <div class="container">
+        <div class="travel-section-header">
+          <span class="section-badge">Hospitality &amp; Flavors</span>
+          <h2>Explore Verified Stays &amp; Authentic Dining</h2>
+          <p>Rest comfortably in nature-inspired accommodations and savor local tribal cuisine.</p>
+        </div>
+
+        <div class="dual-showcase-grid">
+          <!-- Hotels Showcase Card -->
+          <div class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&auto=format&fit=crop" alt="Netarhat Pine Resort">
+              <span class="showcase-badge">🏡 Verified Eco-Stays</span>
+            </div>
+            <div class="showcase-body">
+              <div>
+                <h3>Hotels, Resorts &amp; Forest Cottages</h3>
+                <p>
+                  From scenic hill cottages on the Netarhat plateau to wildlife forest lodges in Betla, our properties offer hot water, mountain views, and 48-hour free cancellation.
+                </p>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+                  <span class="hotel-amenity-tag">✓ Forest View</span>
+                  <span class="hotel-amenity-tag">✓ Attached Bath</span>
+                  <span class="hotel-amenity-tag">✓ Free Breakfast</span>
+                  <span class="hotel-amenity-tag">✓ 24/7 Power Backup</span>
+                </div>
+              </div>
+              <a href="hotels.html" class="btn btn-dark" style="text-align: center; text-decoration: none;">
+                Explore Hotels &amp; Book Stays ➔
+              </a>
+            </div>
+          </div>
+
+          <!-- Restaurants Showcase Card -->
+          <div class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop" alt="Traditional Regional Dining">
+              <span class="showcase-badge">🍲 Regional Gastronomy</span>
+            </div>
+            <div class="showcase-body">
+              <div>
+                <h3>Authentic Dining &amp; Tribal Delicacies</h3>
+                <p>
+                  Discover verified restaurants serving authentic indigenous recipes: crispy Dhuska with Ghugni, smoked Litti Chokha, wild Rugda mushroom curries, and sweet Deoghar Peda.
+                </p>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+                  <span class="hotel-amenity-tag">✓ Dhuska &amp; Ghugni</span>
+                  <span class="hotel-amenity-tag">✓ Litti Chokha</span>
+                  <span class="hotel-amenity-tag">✓ Rugda Mushroom</span>
+                  <span class="hotel-amenity-tag">✓ Pure Vegetarian</span>
+                </div>
+              </div>
+              <a href="restaurants.html" class="btn btn-dark" style="text-align: center; text-decoration: none;">
+                Discover Restaurants &amp; Menus ➔
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         8. WHY CHOOSE US SECTION
+         ======================================================== -->
+    <section class="section section-alt" id="why-choose-us">
+      <div class="container">
+        <div class="travel-section-header">
+          <span class="section-badge">Our Commitment</span>
+          <h2>Why Choose Jharkhand Holidays</h2>
+          <p>We are committed to delivering authentic, safe, and sustainable tourism that gives back to local communities.</p>
+        </div>
+
+        <div class="why-choose-grid">
+          <div class="why-card">
+            <div class="why-icon">🌿</div>
+            <h3>100% Eco-Certified Operations</h3>
+            <p>We prioritize zero-plastic travel, solar-powered eco-cottages, and strict conservation guidelines inside tiger and elephant sanctuaries.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">🤝</div>
+            <h3>Indigenous Tribal Guides</h3>
+            <p>All our tour circuits are accompanied by certified local youth and tribal elders who know the secret forest waterfalls and folklore intimately.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">💎</div>
+            <h3>Transparent Government Tariffs</h3>
+            <p>Direct tariffs without middlemen commissions. What you see is what you pay, with full tax invoice vouchers generated on confirmation.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon">🛡️</div>
+            <h3>24/7 Tourist Police Support</h3>
+            <p>Travel with complete peace of mind. Instant toll-free helpline assistance at 1363 and dedicated tourist police outposts across all districts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         9. TRAVEL TIPS & TOURISM HIGHLIGHTS
+         ======================================================== -->
+    <section class="section" id="travel-tips">
+      <div class="container">
+        <div class="travel-section-header">
+          <span class="section-badge">Travel Smarter</span>
+          <h2>Travel Tips &amp; Tourism Highlights</h2>
+          <p>Essential advice to help you prepare for an unforgettable holiday in Jharkhand.</p>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon">🍂</div>
+            <h4>Best Season to Visit</h4>
+            <p>
+              October to March offers ideal weather (12°C–25°C). Waterfalls roar in full glory post-monsoon, and hill plateaus offer crisp sunset breezes.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">✈️</div>
+            <h4>Getting Here &amp; Around</h4>
+            <p>
+              Birsa Munda Airport (Ranchi) connects major metros. Hatia and Ranchi stations offer extensive rail links. State highways are smooth and scenic.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">🚯</div>
+            <h4>Eco-Responsible Etiquette</h4>
+            <p>
+              Carry reusable metal water bottles. Avoid single-use plastic inside national parks. Seek permission before photographing indigenous rituals.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">🐅</div>
+            <h4>Safari Permits &amp; Timing</h4>
+            <p>
+              Betla National Park jeep safaris operate in morning (6:00 AM) and afternoon (2:30 PM) slots. Always carry government-issued photo ID.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         10. GENUINE TESTIMONIALS (LABELLED REVIEWS)
+         ======================================================== -->
+    <section class="section section-alt" id="testimonials">
+      <div class="container">
+        <div class="travel-section-header">
+          <span class="section-badge">Guest Stories</span>
+          <h2>What Travelers Say About Jharkhand</h2>
+          <p>Authentic reviews from families, solo explorers, and nature lovers who explored with us.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-quote">
+              "The Netarhat sunset view from Magnolia Point was pure magic. Our tribal guide knew every bird call along the trail. Booking our cottage was seamless!"
+            </p>
+            <div class="test-user">
+              <strong>Ananya Mukherjee</strong>
+              <span>Kolkata, WB • Netarhat Nature Escape</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-quote">
+              "We took our parents for the Ranchi waterfall circuit. The chauffeur was punctual, roads were scenic, and Dhuska at the local dhaba was unforgettable."
+            </p>
+            <div class="test-user">
+              <strong>Rajesh &amp; Sunita Verma</strong>
+              <span>New Delhi • Ranchi Waterfall Tour</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="test-stars">★★★★★</div>
+            <p class="test-quote">
+              "Spotted wild elephants in Betla forest on morning safari. The eco-cottage had excellent solar hot water and warm hospitality. Highly recommended!"
+            </p>
+            <div class="test-user">
+              <strong>Kavita Shenoy</strong>
+              <span>Bengaluru, KA • Betla Wildlife Adventure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         11. FAQS (FREQUENTLY ASKED QUESTIONS)
+         ======================================================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="travel-section-header">
+          <span class="section-badge">Got Questions?</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Clear answers to common questions about traveling in Jharkhand.</p>
+        </div>
+
+        <div class="faq-accordion" style="max-width: 840px; margin: 0 auto;">
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Is Jharkhand safe for family vacations and solo travelers?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, absolutely. Major tourist destinations like Ranchi, Netarhat, Patratu, Betla, and Deoghar welcome hundreds of thousands of domestic and foreign travelers annually. The state operates a dedicated 24x7 Tourist Police Helpline (Dial 1363) and well-patrolled tourist corridors.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>What is the best time of year to visit the waterfalls?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>The post-monsoon and winter months from October to February are best. Waterfalls like Hundru, Dassam, and Jonha flow at full volume with crystal-clear water, while daytime temperatures range comfortably between 18°C and 26°C.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Are vegetarian and Jain food options readily available?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Jharkhand's regional cuisine has rich vegetarian staples including Dhuska, Litti Chokha, Dal Pitha, and seasonal Rugda mushrooms. Pilgrim centers like Deoghar and Parasnath Hills have strict pure-vegetarian dining everywhere.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>What is the cancellation policy for hotel and package bookings?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Our verified partner hotels offer free cancellation up to 48 hours before check-in through your guest dashboard. Package cancellations made 5 days before arrival receive a 100% refund.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>How do I hire an authorized local tribal guide?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>All tour packages booked on this platform include authorized local guides. Alternatively, tourist facilitation counters at Ranchi, Netarhat, and Betla can assign certified local guides upon arrival.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       12. PUBLIC WEBSITE FOOTER WITH NORMAL VISITOR LINKS
+       ======================================================== -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-columns-grid">
+        <div class="footer-col">
+          <div class="footer-brand">🌿 Jharkhand Holidays</div>
+          <p>
+            Official Smart Digital Platform promoting eco and cultural tourism across Jharkhand's waterfalls, sal forests, and sacred heritage.
+          </p>
+          <div style="color: #cbd5e1; font-size: 0.85rem; margin-top: 12px;">
+            📞 24/7 Helpline: <strong>1363</strong> / <strong>+91 94311 02345</strong>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Public Services</h4>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="hotels.html">Verified Hotels</a></li>
+            <li><a href="restaurants.html">Restaurants &amp; Dining</a></li>
+            <li><a href="plan-trip.html">Plan Your Trip</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Emergency &amp; Support</h4>
+          <ul>
+            <li>Tourist Police: 1363</li>
+            <li>Emergency SOS: 112</li>
+            <li>Ambulance: 108</li>
+            <li>Email: info@jharkhandtourism.gov.in</li>
+            <li><a href="contact.html">Contact Support ➔</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Responsible Travel</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 12px;">
+            Support rural tribal Self-Help Groups and preserve our sacred sal groves. Zero single-use plastic.
+          </p>
+          <a href="about.html" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+            About Our Mission ➔
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Smart Tourism Jharkhand Initiative • Vocal for Local • All Rights Reserved</div>
+        <a href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" style="color: #38bdf8; text-decoration: none;">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=3.5"></script>
+  <script>
+    // Initialize hero search date min
+    (function() {
+      var dateInput = document.getElementById("heroTravelDate");
+      if (dateInput) {
+        var tmr = new Date();
+        tmr.setDate(tmr.getDate() + 1);
+        dateInput.min = tmr.toISOString().split("T")[0];
+        dateInput.value = tmr.toISOString().split("T")[0];
+      }
+    })();
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      var dest = document.getElementById("heroDestSelect") ? document.getElementById("heroDestSelect").value : "";
+      var date = document.getElementById("heroTravelDate") ? document.getElementById("heroTravelDate").value : "";
+      var travellers = document.getElementById("heroTravellersCount") ? document.getElementById("heroTravellersCount").value : "";
+
+      var query = "";
+      if (dest) query += "&search=" + encodeURIComponent(dest);
+      if (date) query += "&date=" + encodeURIComponent(date);
+      if (travellers) query += "&travellers=" + encodeURIComponent(travellers);
+
+      window.location.href = "destinations.html?" + query.replace(/^&/, "");
+    }
+  </script>
+</body>
+</html>

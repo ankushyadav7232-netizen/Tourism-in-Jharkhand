@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tourist Login - Smart Tourism Jharkhand</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page-body">
+  <div class="auth-container">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to your Jharkhand Tourism account</p>
+
+    <form id="loginForm" class="auth-form">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+
+      <button type="submit" class="auth-btn" id="loginSubmitBtn">Sign In</button>
+    </form>
+
+    <p id="message" class="auth-message"></p>
+
+    <div class="auth-footer">
+      <p>Don't have an account? <a href="register.html">Create one</a></p>
+      <p style="margin-top: 10px;"><a href="index.html">← Back to Main Website</a></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const messageEl = document.getElementById("message");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      messageEl.textContent = "Verifying...";
+      messageEl.className = "auth-message";
+      submitBtn.disabled = true;
+
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          messageEl.textContent = "Login successful! Redirecting...";
+          messageEl.className = "auth-message success";
+
+          // Save JWT token and user info
+          localStorage.setItem("token", data.token);
+          localStorage.setItem("user", JSON.stringify(data.user));
+
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 700);
+        } else {
+          messageEl.textContent = data.message || "Invalid email or password";
+          messageEl.className = "auth-message error";
+          submitBtn.disabled = false;
+        }
+      } catch (error) {
+        console.error("Login fetch error:", error);
+        messageEl.textContent = "Server connection error. Make sure backend is running.";
+        messageEl.className = "auth-message error";
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

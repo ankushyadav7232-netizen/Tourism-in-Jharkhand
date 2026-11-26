@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jharkhand Holiday Tour Packages | Smart Eco-Tourism Platform</title>
+  
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="travel-top-bar">
+    <div class="container travel-top-bar-inner">
+      <div class="top-bar-left">
+        <a href="tel:1363" class="top-bar-link">📞 Tourist Helpline: 1363 / +91 94311 02345</a>
+        <a href="mailto:info@jharkhandtourism.gov.in" class="top-bar-link">✉️ info@jharkhandtourism.gov.in</a>
+      </div>
+      <div class="top-bar-right">
+        <span>🌿 100% Certified Eco-Tours &amp; Tribal Guides</span>
+        <span id="authNavSlotTop">
+          <a href="login.html" class="top-bar-link">👤 Login / Register</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-travel-header">
+    <div class="container">
+      <nav class="main-travel-nav">
+        <a href="index.html" class="travel-brand">
+          <div class="brand-emblem">🌿</div>
+          <div>
+            <div class="brand-title">Jharkhand Holidays</div>
+            <div class="brand-subtitle">Smart Eco &amp; Cultural Tourism</div>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          ☰
+        </button>
+
+        <ul class="travel-nav-menu" id="travelNavMenu">
+          <li class="travel-nav-item"><a href="index.html">Home</a></li>
+          <li class="travel-nav-item"><a href="destinations.html">Destinations</a></li>
+          <li class="travel-nav-item"><a href="packages.html" class="active">Tour Packages</a></li>
+          <li class="travel-nav-item"><a href="hotels.html">Hotels</a></li>
+          <li class="travel-nav-item"><a href="restaurants.html">Restaurants</a></li>
+          <li class="travel-nav-item"><a href="plan-trip.html">Plan Your Trip</a></li>
+          <li class="travel-nav-item"><a href="about.html">About Us</a></li>
+          <li class="travel-nav-item"><a href="contact.html">Contact</a></li>
+          <li class="travel-nav-item" id="authNavSlotMain">
+            <a href="login.html" class="btn btn-dark" style="color: #ffffff; padding: 6px 16px; font-size: 0.85rem;">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero Banner -->
+    <section class="travel-hero" style="min-height: 380px; padding: 60px 0 80px; background: linear-gradient(180deg, rgba(15,23,42,0.7) 0%, rgba(15,118,110,0.85) 100%), url('https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1600&auto=format&fit=crop') center/cover no-repeat;">
+      <div class="container travel-hero-content">
+        <span class="hero-subtag">🌿 Handcrafted Holiday Itineraries</span>
+        <h1 style="font-size: 2.8rem;">Jharkhand Holiday Tour Packages</h1>
+        <p style="font-size: 1.1rem; max-width: 720px; margin: 0 auto;">
+          Immerse yourself in misty hill plateaus, roaring waterfalls, thrilling tiger reserve jeep safaris, sacred Jyotirlinga pilgrimages, and living tribal art villages.
+        </p>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="section">
+      <div class="container">
+        
+        <!-- Filter & Search Bar -->
+        <div class="hotel-filter-bar" style="margin-top: -40px; position: relative; z-index: 10;">
+          <div class="hotel-filter-grid" style="grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr;">
+            
+            <div class="hotel-filter-group">
+              <label for="pkgSearchInput">🔍 Search by Package or Destination</label>
+              <input type="text" id="pkgSearchInput" placeholder="e.g. Netarhat, Betla Safari, Dassam, Deoghar...">
+            </div>
+
+            <div class="hotel-filter-group">
+              <label for="pkgDurationSelect">⏳ Tour Duration</label>
+              <select id="pkgDurationSelect">
+                <option value="all">All Durations</option>
+                <option value="3">3 Days / 2 Nights</option>
+                <option value="4">4 Days / 3 Nights</option>
+                <option value="5">5 Days / 4 Nights</option>
+              </select>
+            </div>
+
+            <div class="hotel-filter-group">
+              <label for="pkgCategorySelect">🌄 Tour Category</label>
+              <select id="pkgCategorySelect">
+                <option value="all">All Categories</option>
+                <option value="nature">Nature &amp; Waterfalls</option>
+                <option value="wildlife">Wildlife Safaris</option>
+                <option value="spiritual">Spiritual Pilgrimage</option>
+                <option value="cultural">Tribal &amp; Heritage</option>
+              </select>
+            </div>
+
+            <div class="hotel-filter-group">
+              <label for="pkgSortSelect">⚡ Sort By</label>
+              <select id="pkgSortSelect">
+                <option value="recommended">Recommended</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="duration_desc">Longest Duration</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Header count & reset -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 style="color: #0f766e; margin: 0; font-size: 1.5rem;">Explore All Jharkhand Tour Packages</h3>
+            <span id="pkgCountNotice" style="font-size: 0.9rem; color: #64748b;">Loading packages...</span>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetPkgFilters()" style="padding: 8px 16px; font-size: 0.85rem;">
+            🔄 Reset Filters
+          </button>
+        </div>
+
+        <!-- Packages Grid Container -->
+        <div id="packagesListGrid" class="packages-grid">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="packagesEmpty" class="hidden" style="text-align: center; padding: 60px 20px; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 14px; margin-top: 20px;">
+          <div style="font-size: 3rem; margin-bottom: 12px;">🧳🔍</div>
+          <h3 style="color: #0f766e; margin-bottom: 8px;">No packages match your search criteria</h3>
+          <p style="color: #64748b; max-width: 480px; margin: 0 auto 18px;">
+            Try clearing your filters or search keywords to view all our handcrafted itineraries.
+          </p>
+          <button type="button" class="btn btn-dark" onclick="resetPkgFilters()">View All Tour Packages</button>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-strip-banner">
+          <div>
+            <span class="section-pill" style="background: rgba(255,255,255,0.2); color: #fff; margin-bottom: 10px;">
+              Tailor-Made Holidays
+            </span>
+            <h3>Need a Custom Jharkhand Holiday Itinerary?</h3>
+            <p>
+              Traveling with family, senior citizens, or a corporate group? Our local travel experts can customize any package with preferred hotel categories, private vehicles, and personalized experiences.
+            </p>
+          </div>
+          <div style="text-align: right;">
+            <a href="tel:1363" class="btn btn-secondary" style="border: 2px solid #fff; color: #fff; background: transparent; font-weight: 700;">
+              📞 Call Expert: 1363
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern Footer -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-columns-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <div class="brand-emblem" style="width: 36px; height: 36px; font-size: 1.1rem;">🌿</div>
+            <strong style="color: #ffffff; font-size: 1.25rem;">Jharkhand Tourism</strong>
+          </div>
+          <p style="line-height: 1.6; color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px;">
+            Official smart digital platform to promote responsible eco-tourism, pristine waterfalls, ancient sal forests, and indigenous tribal handicrafts of Jharkhand.
+          </p>
+          <div style="color: #cbd5e1; font-size: 0.85rem;">
+            📞 24/7 Helpline: <strong>1363</strong> / <strong>+91 94311 02345</strong>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Public Services</h4>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Holiday Packages</a></li>
+            <li><a href="hotels.html">Eco Resorts &amp; Stays</a></li>
+            <li><a href="restaurants.html">Local Dining &amp; Food</a></li>
+            <li><a href="plan-trip.html">Plan Your Trip</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Helplines</h4>
+          <ul>
+            <li>Tourist Police: 1363</li>
+            <li>Police SOS: 112</li>
+            <li>Women Helpline: 1091</li>
+            <li>Email: info@jharkhandtourism.gov.in</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Responsible Tourism</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 12px;">
+            Support rural tribal Self-Help Groups and preserve our sacred sal groves. Zero single-use plastic.
+          </p>
+          <a href="index.html#ecotourism" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+            Eco Guidelines ➔
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div>© 2026 Smart Tourism Jharkhand Initiative • Vocal for Local • All Rights Reserved</div>
+        <a href="#top" style="color: #38bdf8; text-decoration: none;">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API_BASE = "http://127.0.0.1:3000";
+    var allPackages = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatINR(val) {
+      return "₹" + Number(val || 0).toLocaleString("en-IN");
+    }
+
+    // Toggle mobile menu
+    document.getElementById("mobileNavToggle").addEventListener("click", function() {
+      document.getElementById("travelNavMenu").classList.toggle("mobile-open");
+    });
+
+    // Setup session
+    function setupSession() {
+      var raw = localStorage.getItem("user");
+      var user = null;
+      try { user = raw ? JSON.parse(raw) : null; } catch (_e) {}
+
+      if (user && user.name) {
+        var top = document.getElementById("authNavSlotTop");
+        if (top) top.innerHTML = '<span style="color:#fde047; font-weight:700;">👤 ' + escapeHtml(user.name) + '</span>';
+        var main = document.getElementById("authNavSlotMain");
+        if (main) main.innerHTML = '<a href="my-bookings.html" class="btn btn-dark" style="color:#fff; padding:6px 14px; font-size:0.85rem;">📋 My Bookings</a>';
+      }
+    }
+
+    // Load packages
+    async function loadPackages() {
+      var grid = document.getElementById("packagesListGrid");
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#64748b;">⏳ Loading handcrafted holiday packages...</div>';
+
+      try {
+        var res = await fetch(API_BASE + "/api/packages");
+        if (!res.ok) throw new Error("Failed to load packages");
+        allPackages = await res.json();
+
+        // Check query params
+        var params = new URLSearchParams(window.location.search);
+        var cat = params.get("category");
+        var search = params.get("search");
+        if (cat) document.getElementById("pkgCategorySelect").value = cat;
+        if (search) document.getElementById("pkgSearchInput").value = search;
+
+        applyFilters();
+      } catch (err) {
+        console.error("Error loading packages:", err);
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#dc2626;">Unable to load packages from server.</div>';
+      }
+    }
+
+    function applyFilters() {
+      var search = document.getElementById("pkgSearchInput").value.trim().toLowerCase();
+      var duration = document.getElementById("pkgDurationSelect").value;
+      var category = document.getElementById("pkgCategorySelect").value.toLowerCase();
+      var sort = document.getElementById("pkgSortSelect").value;
+
+      var filtered = allPackages.filter(function(p) {
+        if (search) {
+          var text = (p.title + " " + p.destinations_covered + " " + (p.description || "")).toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+
+        if (duration !== "all" && p.duration_days !== parseInt(duration, 10)) {
+          return false;
+        }
+
+        if (category !== "all" && (p.category || "").toLowerCase() !== category) {
+          return false;
+        }
+
+        return true;
+      });
+
+      if (sort === "price_asc") {
+        filtered.sort(function(a, b) { return a.starting_price - b.starting_price; });
+      } else if (sort === "price_desc") {
+        filtered.sort(function(a, b) { return b.starting_price - a.starting_price; });
+      } else if (sort === "duration_desc") {
+        filtered.sort(function(a, b) { return b.duration_days - a.duration_days; });
+      }
+
+      renderPackages(filtered);
+    }
+
+    function renderPackages(pkgs) {
+      var grid = document.getElementById("packagesListGrid");
+      var emptyState = document.getElementById("packagesEmpty");
+      var notice = document.getElementById("pkgCountNotice");
+
+      notice.textContent = "Showing " + pkgs.length + " holiday packages";
+
+      if (!pkgs.length) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = pkgs.map(function(p) {
+        return (
+          '<div class="pkg-card">' +
+            '<div class="pkg-card-img-wrap">' +
+              '<img src="' + escapeHtml(p.image_url) + '" alt="' + escapeHtml(p.title) + '">' +
+              '<span class="pkg-duration-badge">' + p.duration_days + ' Days / ' + p.duration_nights + ' Nights</span>' +
+              '<span class="pkg-category-badge">' + escapeHtml(p.badge || p.category) + '</span>' +
+            '</div>' +
+            '<div class="pkg-card-body">' +
+              '<h4 class="pkg-card-title">' + escapeHtml(p.title) + '</h4>' +
+              '<div class="pkg-route-line">📍 ' + escapeHtml(p.destinations_covered) + '</div>' +
+              '<div class="pkg-inclusions-strip">' +
+                '<span class="pkg-inc-tag">🏨 Stay</span>' +
+                '<span class="pkg-inc-tag">🚗 AC Cab</span>' +
+                '<span class="pkg-inc-tag">🍽️ Breakfast</span>' +
+                '<span class="pkg-inc-tag">🎟️ Sightseeing</span>' +
+              '</div>' +
+              '<p class="pkg-card-desc">' + escapeHtml(p.description) + '</p>' +
+              '<div class="pkg-card-footer">' +
+                '<div class="pkg-price-block">' +
+                  '<span class="pkg-price-label">Starting From</span>' +
+                  '<span class="pkg-price-val">' + formatINR(p.starting_price) + '<small> / person*</small></span>' +
+                  '<span class="pkg-price-sample">*Sample tariff (customizable)</span>' +
+                '</div>' +
+                '<div class="pkg-card-actions">' +
+                  '<a href="package-details.html?id=' + p.id + '" class="btn btn-dark" style="padding: 9px 16px; font-size: 0.85rem;">' +
+                    'View Details ➔' +
+                  '</a>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function resetPkgFilters() {
+      document.getElementById("pkgSearchInput").value = "";
+      document.getElementById("pkgDurationSelect").value = "all";
+      document.getElementById("pkgCategorySelect").value = "all";
+      document.getElementById("pkgSortSelect").value = "recommended";
+      applyFilters();
+    }
+
+    document.getElementById("pkgSearchInput").addEventListener("input", applyFilters);
+    document.getElementById("pkgDurationSelect").addEventListener("change", applyFilters);
+    document.getElementById("pkgCategorySelect").addEventListener("change", applyFilters);
+    document.getElementById("pkgSortSelect").addEventListener("change", applyFilters);
+
+    setupSession();
+    loadPackages();
+  </script>
+</body>
+</html>

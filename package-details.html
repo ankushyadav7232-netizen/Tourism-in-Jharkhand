@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Package Details | Jharkhand Holidays</title>
+  
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="travel-top-bar">
+    <div class="container travel-top-bar-inner">
+      <div class="top-bar-left">
+        <a href="tel:1363" class="top-bar-link">📞 Tourist Helpline: 1363 / +91 94311 02345</a>
+        <a href="mailto:info@jharkhandtourism.gov.in" class="top-bar-link">✉️ info@jharkhandtourism.gov.in</a>
+      </div>
+      <div class="top-bar-right">
+        <span>🌿 100% Verified Local Guides &amp; Eco-Stays</span>
+        <span id="authNavSlotTop">
+          <a href="login.html" class="top-bar-link">👤 Login / Register</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-travel-header">
+    <div class="container">
+      <nav class="main-travel-nav">
+        <a href="index.html" class="travel-brand">
+          <div class="brand-emblem">🌿</div>
+          <div>
+            <div class="brand-title">Jharkhand Holidays</div>
+            <div class="brand-subtitle">Smart Eco &amp; Cultural Tourism</div>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          ☰
+        </button>
+
+        <ul class="travel-nav-menu" id="travelNavMenu">
+          <li class="travel-nav-item"><a href="index.html">Home</a></li>
+          <li class="travel-nav-item"><a href="destinations.html">Destinations</a></li>
+          <li class="travel-nav-item"><a href="packages.html" class="active">Tour Packages</a></li>
+          <li class="travel-nav-item"><a href="hotels.html">Hotels</a></li>
+          <li class="travel-nav-item"><a href="restaurants.html">Restaurants</a></li>
+          <li class="travel-nav-item"><a href="plan-trip.html">Plan Your Trip</a></li>
+          <li class="travel-nav-item"><a href="about.html">About Us</a></li>
+          <li class="travel-nav-item"><a href="contact.html">Contact</a></li>
+          <li class="travel-nav-item" id="authNavSlotMain">
+            <a href="login.html" class="btn btn-dark" style="color: #ffffff; padding: 6px 16px; font-size: 0.85rem;">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div style="background: #f1f5f9; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.86rem;">
+      <div class="container" style="display: flex; gap: 8px; align-items: center; color: #64748b;">
+        <a href="index.html" style="color: #0f766e; text-decoration: none;">Home</a>
+        <span>/</span>
+        <a href="packages.html" style="color: #0f766e; text-decoration: none;">Holiday Packages</a>
+        <span>/</span>
+        <span id="breadcrumbTitle" style="color: #1e293b; font-weight: 600;">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="pkgLoading" style="text-align: center; padding: 80px 20px; color: #64748b;">
+      <div style="font-size: 2.5rem; margin-bottom: 12px;">⏳</div>
+      <p style="font-size: 1.1rem; font-weight: 600;">Loading full package itinerary and pricing...</p>
+    </div>
+
+    <div id="pkgContent" class="hidden">
+      <!-- Package Header -->
+      <section style="background: #ffffff; padding: 30px 0; border-bottom: 1px solid #e2e8f0;">
+        <div class="container">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;">
+                <span id="pkgBadge" class="artisan-shg-badge" style="background: #0f766e; color: #ffffff; border: none;">Bestseller</span>
+                <span id="pkgDurationTag" class="artisan-shg-badge" style="background: #f1f5f9; color: #334155;">3 Days / 2 Nights</span>
+                <span id="pkgCategoryTag" class="artisan-shg-badge" style="background: #ccfbf1; color: #0f766e;">Nature &amp; Waterfalls</span>
+              </div>
+              <h1 id="pkgTitle" style="font-size: 2.3rem; font-weight: 800; color: #0f766e; margin: 0 0 8px;">Package Title</h1>
+              <p id="pkgRoute" style="font-size: 1rem; color: #475569; margin: 0; font-weight: 600;">
+                📍 Route: Destinations covered
+              </p>
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: 0.8rem; color: #64748b; text-transform: uppercase; font-weight: 700; display: block;">Starting Price</span>
+              <div id="pkgPriceHeader" style="font-size: 2.2rem; font-weight: 800; color: #0f766e; line-height: 1.1;">₹0</div>
+              <span style="font-size: 0.75rem; color: #94a3b8;">*Sample price per person (Customizable)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Layout -->
+      <section class="section">
+        <div class="container">
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 36px; align-items: start;">
+            
+            <!-- Left Column: Media, Itinerary, Inclusions/Exclusions -->
+            <div>
+              <!-- Hero Image -->
+              <div style="width: 100%; height: 380px; border-radius: 14px; overflow: hidden; margin-bottom: 26px; box-shadow: 0 4px 16px rgba(15,23,42,0.08);">
+                <img id="pkgImage" src="" alt="Package Banner" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+
+              <!-- Overview Description -->
+              <div class="tool-card" style="margin-bottom: 26px;">
+                <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 12px; font-size: 1.35rem;">Holiday Overview</h3>
+                <p id="pkgDescription" style="font-size: 1rem; color: #334155; line-height: 1.7; margin: 0;">
+                  Description text...
+                </p>
+              </div>
+
+              <!-- Day-by-Day Itinerary -->
+              <div class="tool-card" style="margin-bottom: 26px;">
+                <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 16px; font-size: 1.35rem;">Detailed Day-by-Day Itinerary</h3>
+                <div id="pkgItineraryContainer" style="display: flex; flex-direction: column; gap: 16px;">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+
+              <!-- Inclusions & Exclusions -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 30px;">
+                <div class="tool-card" style="border-top: 4px solid #16a34a;">
+                  <h4 style="color: #16a34a; margin-top: 0; margin-bottom: 12px; font-size: 1.15rem;">✔ What's Included</h4>
+                  <ul id="pkgInclusionsList" style="padding-left: 18px; margin: 0; color: #334155; font-size: 0.9rem; line-height: 1.7;">
+                    <!-- JS injected -->
+                  </ul>
+                </div>
+                <div class="tool-card" style="border-top: 4px solid #dc2626;">
+                  <h4 style="color: #dc2626; margin-top: 0; margin-bottom: 12px; font-size: 1.15rem;">✖ What's Excluded</h4>
+                  <ul id="pkgExclusionsList" style="padding-left: 18px; margin: 0; color: #64748b; font-size: 0.9rem; line-height: 1.7;">
+                    <!-- JS injected -->
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Related Holiday Packages -->
+              <div>
+                <h3 style="color: #0f766e; margin-bottom: 16px; font-size: 1.35rem;">Other Recommended Holidays</h3>
+                <div id="relatedPackagesGrid" class="packages-grid" style="grid-template-columns: 1fr 1fr;">
+                  <!-- JS injected -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Sticky Booking / Inquiry Widget -->
+            <div style="position: sticky; top: 90px;">
+              <div class="booking-widget-card">
+                <h3>⚡ Book or Customize Package</h3>
+
+                <div class="hotel-filter-group" style="margin-bottom: 12px;">
+                  <label for="travelDateInput">📅 Preferred Travel Date</label>
+                  <input type="date" id="travelDateInput">
+                </div>
+
+                <div class="hotel-filter-group" style="margin-bottom: 12px;">
+                  <label for="travellersCountInput">👥 Number of Travellers</label>
+                  <input type="number" id="travellersCountInput" value="2" min="1" max="30">
+                </div>
+
+                <!-- Fare Calculation Box -->
+                <div class="fare-breakdown-box">
+                  <div class="fare-row">
+                    <span>Rate per person:</span>
+                    <strong id="calcPersonRate">₹0</strong>
+                  </div>
+                  <div class="fare-row">
+                    <span>Travellers:</span>
+                    <strong id="calcTravellers">2</strong>
+                  </div>
+                  <div class="fare-row">
+                    <span>Estimated Total:</span>
+                    <strong id="calcSubtotal">₹0</strong>
+                  </div>
+                  <div class="fare-row fare-total">
+                    <span>Total Package Cost:</span>
+                    <span id="calcGrandTotal">₹0</span>
+                  </div>
+                </div>
+
+                <!-- Guest Form -->
+                <div style="margin-bottom: 14px;">
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="leadGuestName">Your Name *</label>
+                    <input type="text" id="leadGuestName" placeholder="Full name" required>
+                  </div>
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="leadGuestPhone">Phone / WhatsApp *</label>
+                    <input type="tel" id="leadGuestPhone" placeholder="+91 98765 43210" required>
+                  </div>
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="leadGuestEmail">Email Address *</label>
+                    <input type="email" id="leadGuestEmail" placeholder="you@example.com" required>
+                  </div>
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="specialCustomization">Custom Requirements (Optional)</label>
+                    <textarea id="specialCustomization" rows="2" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:0.88rem;" placeholder="e.g. Vegetarian meals, airport pickup, extra night in Netarhat"></textarea>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-dark" style="width: 100%; padding: 12px; font-size: 1rem; font-weight: 700;" onclick="submitPackageBooking()">
+                  🔒 Request Booking &amp; Callback
+                </button>
+                <p id="pkgSubmitMsg" style="text-align: center; margin-top: 10px; font-size: 0.88rem; font-weight: 600;"></p>
+
+                <div style="font-size: 0.76rem; color: #64748b; text-align: center; margin-top: 10px;">
+                  🛡️ Instant confirmation • Free customization assistance • 24/7 Support
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modern Footer -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-columns-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <div class="brand-emblem" style="width: 36px; height: 36px; font-size: 1.1rem;">🌿</div>
+            <strong style="color: #ffffff; font-size: 1.25rem;">Jharkhand Tourism</strong>
+          </div>
+          <p style="line-height: 1.6; color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px;">
+            Official smart digital platform to promote responsible eco-tourism, pristine waterfalls, ancient sal forests, and indigenous tribal handicrafts of Jharkhand.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Public Services</h4>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Holiday Packages</a></li>
+            <li><a href="hotels.html">Eco Resorts &amp; Stays</a></li>
+            <li><a href="restaurants.html">Local Dining</a></li>
+            <li><a href="plan-trip.html">Plan Your Trip</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Helplines</h4>
+          <ul>
+            <li>Tourist Police: 1363</li>
+            <li>Emergency SOS: 112</li>
+            <li>Email: info@jharkhandtourism.gov.in</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Eco Pledge</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6;">Zero single-use plastic, sustainable tribal homestays, and sacred forest protection.</p>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div>© 2026 Smart Tourism Jharkhand Initiative • Vocal for Local</div>
+        <a href="#top" style="color: #38bdf8; text-decoration: none;">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API_BASE = "http://127.0.0.1:3000";
+    var packageData = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatINR(val) {
+      return "₹" + Number(val || 0).toLocaleString("en-IN");
+    }
+
+    // Toggle mobile nav
+    document.getElementById("mobileNavToggle").addEventListener("click", function() {
+      document.getElementById("travelNavMenu").classList.toggle("mobile-open");
+    });
+
+    // Session setup
+    function setupSession() {
+      var raw = localStorage.getItem("user");
+      var user = null;
+      try { user = raw ? JSON.parse(raw) : null; } catch (_e) {}
+
+      if (user && user.name) {
+        var top = document.getElementById("authNavSlotTop");
+        if (top) top.innerHTML = '<span style="color:#fde047; font-weight:700;">👤 ' + escapeHtml(user.name) + '</span>';
+        var main = document.getElementById("authNavSlotMain");
+        if (main) main.innerHTML = '<a href="my-bookings.html" class="btn btn-dark" style="color:#fff; padding:6px 14px; font-size:0.85rem;">📋 My Bookings</a>';
+
+        var nameEl = document.getElementById("leadGuestName");
+        var emailEl = document.getElementById("leadGuestEmail");
+        if (nameEl && !nameEl.value) nameEl.value = user.name;
+        if (emailEl && !emailEl.value) emailEl.value = user.email || "";
+      }
+    }
+
+    // Init Date input (min = tomorrow)
+    function initDate() {
+      var tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      var str = tomorrow.toISOString().split("T")[0];
+      var el = document.getElementById("travelDateInput");
+      el.min = str;
+      el.value = str;
+    }
+
+    // Load Package
+    async function loadPackage() {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get("id") || "1";
+
+      try {
+        var res = await fetch(API_BASE + "/api/packages/" + id);
+        if (!res.ok) throw new Error("Package not found");
+        packageData = await res.json();
+
+        document.title = packageData.title + " | Jharkhand Holidays";
+        document.getElementById("breadcrumbTitle").textContent = packageData.title;
+        document.getElementById("pkgTitle").textContent = packageData.title;
+        document.getElementById("pkgRoute").textContent = "📍 " + packageData.destinations_covered;
+        document.getElementById("pkgBadge").textContent = packageData.badge || "Featured";
+        document.getElementById("pkgDurationTag").textContent = packageData.duration_days + " Days / " + packageData.duration_nights + " Nights";
+        document.getElementById("pkgCategoryTag").textContent = packageData.category || "Holiday";
+        document.getElementById("pkgPriceHeader").textContent = formatINR(packageData.starting_price);
+        document.getElementById("pkgImage").src = packageData.image_url;
+        document.getElementById("pkgDescription").textContent = packageData.description;
+
+        // Inclusions List
+        var incContainer = document.getElementById("pkgInclusionsList");
+        var incs = (packageData.inclusions || "").split(",").map(function(s) { return s.trim(); }).filter(Boolean);
+        incContainer.innerHTML = incs.map(function(i) {
+          return '<li>' + escapeHtml(i) + '</li>';
+        }).join("");
+
+        // Exclusions List
+        var excContainer = document.getElementById("pkgExclusionsList");
+        var excs = (packageData.exclusions || "").split(",").map(function(s) { return s.trim(); }).filter(Boolean);
+        excContainer.innerHTML = excs.map(function(e) {
+          return '<li>' + escapeHtml(e) + '</li>';
+        }).join("");
+
+        // Itinerary
+        var itinContainer = document.getElementById("pkgItineraryContainer");
+        if (packageData.itinerary && Array.isArray(packageData.itinerary)) {
+          itinContainer.innerHTML = packageData.itinerary.map(function(day) {
+            return (
+              '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:16px;">' +
+                '<div style="display:flex; gap:10px; align-items:center; margin-bottom:6px;">' +
+                  '<span style="background:#0f766e; color:#fff; font-size:0.75rem; font-weight:800; padding:3px 10px; border-radius:20px;">DAY ' + day.day + '</span>' +
+                  '<strong style="color:#0f766e; font-size:1.05rem;">' + escapeHtml(day.title) + '</strong>' +
+                '</div>' +
+                '<p style="margin:0; font-size:0.92rem; color:#475569; line-height:1.6;">' + escapeHtml(day.desc) + '</p>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        // Related packages
+        var relGrid = document.getElementById("relatedPackagesGrid");
+        if (packageData.related_packages && packageData.related_packages.length) {
+          relGrid.innerHTML = packageData.related_packages.map(function(p) {
+            return (
+              '<div class="pkg-card">' +
+                '<div class="pkg-card-img-wrap" style="height:170px; min-height:170px;">' +
+                  '<img src="' + escapeHtml(p.image_url) + '" alt="' + escapeHtml(p.title) + '">' +
+                  '<span class="pkg-duration-badge">' + p.duration_days + 'D / ' + p.duration_nights + 'N</span>' +
+                '</div>' +
+                '<div class="pkg-card-body">' +
+                  '<h4 class="pkg-card-title">' + escapeHtml(p.title) + '</h4>' +
+                  '<div class="pkg-card-footer">' +
+                    '<div class="pkg-price-val" style="font-size:1.15rem;">' + formatINR(p.starting_price) + '</div>' +
+                    '<a href="package-details.html?id=' + p.id + '" class="btn btn-dark" style="padding:6px 12px; font-size:0.82rem;">View</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        // Show content & calculate fare
+        document.getElementById("pkgLoading").classList.add("hidden");
+        document.getElementById("pkgContent").classList.remove("hidden");
+        calculatePackagePrice();
+
+      } catch (err) {
+        console.error("Error loading package:", err);
+        document.getElementById("pkgLoading").innerHTML =
+          '<div style="color:#dc2626;">Unable to load package details. <br><a href="packages.html" class="btn btn-dark" style="margin-top:12px; display:inline-block;">View All Packages</a></div>';
+      }
+    }
+
+    function calculatePackagePrice() {
+      if (!packageData) return;
+      var count = parseInt(document.getElementById("travellersCountInput").value, 10) || 1;
+      var pricePerPerson = packageData.starting_price || 0;
+      var total = count * pricePerPerson;
+
+      document.getElementById("calcPersonRate").textContent = formatINR(pricePerPerson);
+      document.getElementById("calcTravellers").textContent = count + (count === 1 ? " Person" : " Persons");
+      document.getElementById("calcSubtotal").textContent = formatINR(total);
+      document.getElementById("calcGrandTotal").textContent = formatINR(total);
+    }
+
+    document.getElementById("travellersCountInput").addEventListener("input", calculatePackagePrice);
+
+    // Submit booking inquiry
+    window.submitPackageBooking = async function() {
+      var name = document.getElementById("leadGuestName").value.trim();
+      var phone = document.getElementById("leadGuestPhone").value.trim();
+      var email = document.getElementById("leadGuestEmail").value.trim();
+      var travelDate = document.getElementById("travelDateInput").value;
+      var count = parseInt(document.getElementById("travellersCountInput").value, 10) || 1;
+      var special = document.getElementById("specialCustomization").value.trim();
+      var msgEl = document.getElementById("pkgSubmitMsg");
+
+      if (!name || !phone || !email) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "Please fill in all your contact details.";
+        return;
+      }
+
+      msgEl.style.color = "#0f766e";
+      msgEl.textContent = "Submitting your holiday booking...";
+
+      var token = localStorage.getItem("token") || "";
+      var amount = (packageData ? packageData.starting_price : 6000) * count;
+
+      try {
+        var res = await fetch(API_BASE + "/api/bookings", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": token ? "Bearer " + token : ""
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            phone: phone,
+            type: packageData ? packageData.title : "Tour Package",
+            destination: packageData ? packageData.destinations_covered : "Jharkhand",
+            tour_date: travelDate,
+            travelers: count,
+            special_requests: special,
+            amount: amount
+          })
+        });
+
+        if (!res.ok) {
+          var errJson = await res.json();
+          throw new Error(errJson.error || "Booking failed");
+        }
+
+        var result = await res.json();
+        msgEl.style.color = "#16a34a";
+        msgEl.innerHTML = "✅ Booking Inquiry Submitted! Booking #" + result.id + " registered. Our travel expert will contact you shortly on " + escapeHtml(phone) + ".";
+
+        alert("🎉 Congratulations! Your holiday package inquiry for '" + packageData.title + "' has been successfully registered. Booking ID #" + result.id);
+
+      } catch (err) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "Error: " + err.message;
+      }
+    };
+
+    setupSession();
+    initDate();
+    loadPackage();
+  </script>
+</body>
+</html>

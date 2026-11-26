@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination Details | Jharkhand Tourism Holidays</title>
+  
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="travel-top-bar">
+    <div class="container travel-top-bar-inner">
+      <div class="top-bar-left">
+        <a href="tel:1363" class="top-bar-link">📞 Tourist Helpline: 1363 / +91 94311 02345</a>
+        <a href="mailto:info@jharkhandtourism.gov.in" class="top-bar-link">✉️ info@jharkhandtourism.gov.in</a>
+      </div>
+      <div class="top-bar-right">
+        <span>🌿 Responsible Eco-Tourism Portal</span>
+        <span id="authNavSlotTop">
+          <a href="login.html" class="top-bar-link">👤 Login / Register</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-travel-header">
+    <div class="container">
+      <nav class="main-travel-nav">
+        <a href="index.html" class="travel-brand">
+          <div class="brand-emblem">🌿</div>
+          <div>
+            <div class="brand-title">Jharkhand Holidays</div>
+            <div class="brand-subtitle">Smart Eco &amp; Cultural Tourism</div>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          ☰
+        </button>
+
+        <ul class="travel-nav-menu" id="travelNavMenu">
+          <li class="travel-nav-item"><a href="index.html">Home</a></li>
+          <li class="travel-nav-item"><a href="destinations.html" class="active">Destinations</a></li>
+          <li class="travel-nav-item"><a href="packages.html">Tour Packages</a></li>
+          <li class="travel-nav-item"><a href="hotels.html">Hotels</a></li>
+          <li class="travel-nav-item"><a href="restaurants.html">Restaurants</a></li>
+          <li class="travel-nav-item"><a href="plan-trip.html">Plan Your Trip</a></li>
+          <li class="travel-nav-item"><a href="about.html">About Us</a></li>
+          <li class="travel-nav-item"><a href="contact.html">Contact</a></li>
+          <li class="travel-nav-item" id="authNavSlotMain">
+            <a href="login.html" class="btn btn-dark" style="color: #ffffff; padding: 6px 16px; font-size: 0.85rem;">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div style="background: #f1f5f9; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.86rem;">
+      <div class="container" style="display: flex; gap: 8px; align-items: center; color: #64748b;">
+        <a href="index.html" style="color: #0f766e; text-decoration: none;">Home</a>
+        <span>/</span>
+        <a href="index.html#explorer" style="color: #0f766e; text-decoration: none;">Destinations</a>
+        <span>/</span>
+        <span id="breadcrumbTitle" style="color: #1e293b; font-weight: 600;">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Destination Hero / Loading State -->
+    <div id="destLoadingState" style="text-align: center; padding: 80px 20px; color: #64748b;">
+      <div style="font-size: 2.5rem; margin-bottom: 12px;">⏳</div>
+      <p style="font-size: 1.1rem; font-weight: 600;">Fetching destination details, nearby hotels, and tour packages...</p>
+    </div>
+
+    <div id="destMainContent" class="hidden">
+      <!-- Destination Hero Banner -->
+      <section style="position: relative; min-height: 420px; overflow: hidden; display: flex; align-items: flex-end; background: #0f172a;">
+        <img id="destHeroImg" src="" alt="Destination Banner" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; opacity: 0.65;">
+        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(180deg, rgba(15,23,42,0.2) 0%, rgba(15,23,42,0.85) 100%);"></div>
+        <div class="container" style="position: relative; z-index: 2; padding: 40px 0; color: #ffffff;">
+          <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+            <span id="destCategoryBadge" class="artisan-shg-badge" style="background: #0f766e; color:#fff; border:none;">Nature</span>
+            <span id="destDistrictBadge" class="artisan-shg-badge" style="background: rgba(255,255,255,0.2); color:#fff; border: 1px solid rgba(255,255,255,0.4);">📍 District</span>
+          </div>
+          <h1 id="destTitle" style="font-size: 2.8rem; font-weight: 800; margin: 0 0 10px; color: #ffffff;">Destination Name</h1>
+          <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; color: #e2e8f0;">
+            <span>🗓️ <strong>Best Time:</strong> <span id="destBestTime">-</span></span>
+            <span>🎟️ <strong>Entry Fee:</strong> <span id="destEntryFee">-</span></span>
+            <span>📍 <strong>Coordinates:</strong> <span id="destCoords">-</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Grid Section -->
+      <section class="section">
+        <div class="container">
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 36px; align-items: start;">
+            
+            <!-- Left Column: Overview, Things to Do, Packages -->
+            <div>
+              <div class="tool-card" style="margin-bottom: 30px;">
+                <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 14px; font-size: 1.4rem;">Overview &amp; Highlights</h3>
+                <p id="destDescription" style="font-size: 1.05rem; line-height: 1.8; color: #334155; margin-bottom: 20px;">
+                  Description text...
+                </p>
+
+                <h4 style="color: #0f766e; font-size: 1.15rem; margin: 24px 0 12px;">Top Things to Do &amp; Experiences</h4>
+                <div id="destThingsToDo" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                  <!-- Injected via JS -->
+                </div>
+              </div>
+
+              <!-- Available Tour Packages Section -->
+              <div style="margin-bottom: 36px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <h3 style="color: #0f766e; margin: 0; font-size: 1.4rem;">Holiday Packages Covering This Area</h3>
+                  <a href="packages.html" style="color: #0f766e; font-weight: 700; text-decoration: none; font-size: 0.9rem;">View All Packages ➔</a>
+                </div>
+                <div id="destPackagesGrid" class="packages-grid" style="grid-template-columns: 1fr 1fr;">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Nearby Hotels Section -->
+              <div style="margin-bottom: 36px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <h3 style="color: #0f766e; margin: 0; font-size: 1.4rem;">Recommended Stays &amp; Eco-Resorts Nearby</h3>
+                  <a href="hotels.html" style="color: #0f766e; font-weight: 700; text-decoration: none; font-size: 0.9rem;">Browse All Hotels ➔</a>
+                </div>
+                <div id="destHotelsGrid" class="hotel-grid" style="grid-template-columns: 1fr 1fr;">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Nearby Restaurants Section -->
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                  <h3 style="color: #0f766e; margin: 0; font-size: 1.4rem;">Local Dining &amp; Food Nearby</h3>
+                  <a href="restaurants.html" style="color: #0f766e; font-weight: 700; text-decoration: none; font-size: 0.9rem;">View All Dining ➔</a>
+                </div>
+                <div id="destRestosGrid" class="restaurants-grid" style="grid-template-columns: 1fr 1fr;">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Sidebar: Quick Travel Info & Related Places -->
+            <div>
+              <div class="tool-card" style="margin-bottom: 24px;">
+                <h4 style="color: #0f766e; margin-top: 0; margin-bottom: 14px; font-size: 1.15rem;">Travel &amp; Transport Guide</h4>
+                <div style="font-size: 0.9rem; color: #475569; line-height: 1.6;">
+                  <div style="margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+                    <strong>✈️ Nearest Airport:</strong><br>
+                    Birsa Munda Airport (IXR), Ranchi or Deoghar Airport (DGH).
+                  </div>
+                  <div style="margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+                    <strong>🚆 Nearest Railway Station:</strong><br>
+                    Ranchi Junction, Jasidih, or Daltonganj Junction.
+                  </div>
+                  <div style="margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+                    <strong>🚗 Road Connectivity:</strong><br>
+                    Well-connected via NH-33, NH-75, and State Expressways with scenic ghat drives.
+                  </div>
+                  <div>
+                    <strong>🚨 Emergency Helpline:</strong><br>
+                    Jharkhand Tourism Police: <strong>1363</strong> / Police SOS: <strong>112</strong>
+                  </div>
+                </div>
+
+                <div style="margin-top: 18px;">
+                  <a href="packages.html" class="btn btn-dark" style="width: 100%; text-align: center; text-decoration: none;">
+                    Plan Trip with Package ➔
+                  </a>
+                </div>
+              </div>
+
+              <!-- Related Destinations Card -->
+              <div class="tool-card">
+                <h4 style="color: #0f766e; margin-top: 0; margin-bottom: 14px; font-size: 1.15rem;">Related Destinations</h4>
+                <div id="destRelatedList" style="display: flex; flex-direction: column; gap: 12px;">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modern Footer -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-columns-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <div class="brand-emblem" style="width: 36px; height: 36px; font-size: 1.1rem;">🌿</div>
+            <strong style="color: #ffffff; font-size: 1.25rem;">Jharkhand Tourism</strong>
+          </div>
+          <p style="line-height: 1.6; color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px;">
+            Official smart digital platform to promote responsible eco-tourism, pristine waterfalls, ancient sal forests, and indigenous tribal handicrafts of Jharkhand.
+          </p>
+          <div style="color: #cbd5e1; font-size: 0.85rem;">
+            📞 24/7 Helpline: <strong>1363</strong> / <strong>+91 94311 02345</strong>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Public Services</h4>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Holiday Packages</a></li>
+            <li><a href="hotels.html">Eco Resorts &amp; Stays</a></li>
+            <li><a href="restaurants.html">Local Dining &amp; Cuisine</a></li>
+            <li><a href="plan-trip.html">Plan Your Trip</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Tours</h4>
+          <ul>
+            <li><a href="packages.html?category=nature">Ranchi Waterfalls Circuit</a></li>
+            <li><a href="packages.html?category=nature">Netarhat Nature Escape</a></li>
+            <li><a href="packages.html?category=wildlife">Betla Wildlife Safari</a></li>
+            <li><a href="packages.html?category=spiritual">Deoghar Spiritual Darshan</a></li>
+            <li><a href="packages.html?category=cultural">Tribal Heritage &amp; Art</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Responsible Travel</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 12px;">
+            We pledge zero single-use plastic in wildlife sanctuaries, fair livelihood for tribal artisans, and preservation of sacred Sarna groves.
+          </p>
+          <a href="index.html#ecotourism" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+            Read Eco Guidelines
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 Smart Tourism Jharkhand Initiative • Vocal for Local • All Rights Reserved</div>
+        <div style="display: flex; gap: 16px;">
+          <a href="destinations.html" style="color: #64748b; text-decoration: none;">All Destinations</a>
+          <a href="packages.html" style="color: #64748b; text-decoration: none;">Holiday Packages</a>
+          <a href="#top" style="color: #38bdf8; text-decoration: none;">Back to Top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API_BASE = "http://127.0.0.1:3000";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatINR(val) {
+      return "₹" + Number(val || 0).toLocaleString("en-IN");
+    }
+
+    // Mobile nav toggle
+    document.getElementById("mobileNavToggle").addEventListener("click", function() {
+      document.getElementById("travelNavMenu").classList.toggle("mobile-open");
+    });
+
+    // Session setup
+    function setupSession() {
+      var raw = localStorage.getItem("user");
+      var user = null;
+      try { user = raw ? JSON.parse(raw) : null; } catch (_e) {}
+
+      if (user && user.name) {
+        var html = '<span style="color:#fde047; font-weight:700;">👤 ' + escapeHtml(user.name) + '</span> ' +
+          '<button type="button" onclick="logoutUser()" style="background:none; border:none; color:#cbd5e1; cursor:pointer; font-size:0.8rem; margin-left:8px;">(Logout)</button>';
+        var top = document.getElementById("authNavSlotTop");
+        if (top) top.innerHTML = html;
+        var main = document.getElementById("authNavSlotMain");
+        if (main) main.innerHTML = '<a href="my-bookings.html" class="btn btn-dark" style="color:#fff; padding:6px 14px; font-size:0.85rem;">📋 My Bookings</a>';
+      }
+    }
+
+    window.logoutUser = function() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      location.reload();
+    };
+
+    // Load destination
+    async function loadDestination() {
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get("id") || "1";
+
+      try {
+        var res = await fetch(API_BASE + "/api/destinations/" + id);
+        if (!res.ok) throw new Error("Destination not found");
+        var d = await res.json();
+
+        document.title = d.name + " | Jharkhand Tourism Holidays";
+        document.getElementById("breadcrumbTitle").textContent = d.name;
+        document.getElementById("destTitle").textContent = d.name;
+        document.getElementById("destHeroImg").src = d.image_url || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1400";
+        document.getElementById("destCategoryBadge").textContent = d.category || "Nature";
+        document.getElementById("destDistrictBadge").textContent = "📍 " + (d.district || "Jharkhand");
+        document.getElementById("destBestTime").textContent = d.best_time_to_visit || "Oct - Mar";
+        document.getElementById("destEntryFee").textContent = d.entry_fee || "Free";
+        document.getElementById("destCoords").textContent = (d.lat && d.lng) ? d.lat.toFixed(4) + ", " + d.lng.toFixed(4) : "23.3441, 85.3096";
+        document.getElementById("destDescription").textContent = d.description;
+
+        // Things to do
+        var activities = [
+          "📸 Landscape photography during golden sunrise / sunset",
+          "🚶 Guided nature walk & sal forest exploration",
+          "🎨 Interaction with local tribal artisan cooperatives",
+          "🍲 Relish authentic Dhuska and organic regional thali",
+          "💧 Refreshing cascade views and peaceful viewpoints",
+          "🚗 Scenic mountain ghat driving along winding curves"
+        ];
+        document.getElementById("destThingsToDo").innerHTML = activities.map(function(act) {
+          return '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; font-size:0.88rem; color:#334155;">' + act + '</div>';
+        }).join("");
+
+        // Available Packages
+        var pkgsGrid = document.getElementById("destPackagesGrid");
+        if (d.available_packages && d.available_packages.length) {
+          pkgsGrid.innerHTML = d.available_packages.map(function(p) {
+            return (
+              '<div class="pkg-card">' +
+                '<div class="pkg-card-img-wrap">' +
+                  '<img src="' + escapeHtml(p.image_url) + '" alt="' + escapeHtml(p.title) + '">' +
+                  '<span class="pkg-duration-badge">' + p.duration_days + 'D / ' + p.duration_nights + 'N</span>' +
+                  '<span class="pkg-category-badge">' + escapeHtml(p.badge || p.category) + '</span>' +
+                '</div>' +
+                '<div class="pkg-card-body">' +
+                  '<h4 class="pkg-card-title">' + escapeHtml(p.title) + '</h4>' +
+                  '<div class="pkg-route-line">📍 ' + escapeHtml(p.destinations_covered) + '</div>' +
+                  '<div class="pkg-card-footer">' +
+                    '<div class="pkg-price-block">' +
+                      '<span class="pkg-price-label">Starting From</span>' +
+                      '<span class="pkg-price-val">' + formatINR(p.starting_price) + '<small> / person*</small></span>' +
+                    '</div>' +
+                    '<a href="package-details.html?id=' + p.id + '" class="btn btn-dark" style="padding:8px 14px; font-size:0.84rem;">View Details</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        } else {
+          pkgsGrid.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Check our comprehensive <a href="packages.html" style="color:#0f766e; font-weight:700;">holiday packages</a> covering this region.</p>';
+        }
+
+        // Nearby Hotels
+        var hotelsGrid = document.getElementById("destHotelsGrid");
+        if (d.nearby_hotels && d.nearby_hotels.length) {
+          hotelsGrid.innerHTML = d.nearby_hotels.map(function(h) {
+            return (
+              '<div class="hotel-card">' +
+                '<div class="hotel-card-image-wrap" style="height:170px; min-height:170px;">' +
+                  '<img src="' + escapeHtml(h.image_url) + '" alt="' + escapeHtml(h.name) + '">' +
+                  '<span class="hotel-type-badge">' + escapeHtml(h.hotel_type) + '</span>' +
+                  '<span class="hotel-rating-badge">★ ' + Number(h.rating).toFixed(1) + '</span>' +
+                '</div>' +
+                '<div class="hotel-card-body">' +
+                  '<h4 class="hotel-card-title">' + escapeHtml(h.name) + '</h4>' +
+                  '<div class="hotel-card-location">📍 ' + escapeHtml(h.address) + '</div>' +
+                  '<div class="hotel-card-footer">' +
+                    '<div class="hotel-price-block">' +
+                      '<span class="hotel-price-label">From</span>' +
+                      '<span class="hotel-price-val">' + formatINR(h.price_per_night) + '<small>/night</small></span>' +
+                    '</div>' +
+                    '<a href="hotel-details.html?id=' + h.id + '" class="btn btn-dark" style="padding:6px 12px; font-size:0.82rem;">Book Stay</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        } else {
+          hotelsGrid.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Browse our verified <a href="hotels.html" style="color:#0f766e; font-weight:700;">Jharkhand eco-resorts &amp; stays</a>.</p>';
+        }
+
+        // Nearby Restaurants
+        var restosGrid = document.getElementById("destRestosGrid");
+        if (d.nearby_restaurants && d.nearby_restaurants.length) {
+          restosGrid.innerHTML = d.nearby_restaurants.map(function(r) {
+            return (
+              '<div class="resto-card">' +
+                '<div class="resto-img-wrap" style="height:150px;">' +
+                  '<img src="' + escapeHtml(r.image_url) + '" alt="' + escapeHtml(r.name) + '">' +
+                '</div>' +
+                '<div class="resto-body">' +
+                  '<h4 class="resto-title">' + escapeHtml(r.name) + '</h4>' +
+                  '<div class="resto-cuisine">' + escapeHtml(r.cuisine) + '</div>' +
+                  '<div style="font-size:0.78rem; color:#64748b; margin-bottom:8px;">🕒 ' + escapeHtml(r.opening_hours) + ' • ' + escapeHtml(r.price_range) + '</div>' +
+                  '<div class="resto-specialties" style="font-size:0.76rem;">' + escapeHtml(r.specialties) + '</div>' +
+                  '<div class="resto-footer">' +
+                    '<span style="font-weight:700; color:#0f766e; font-size:0.85rem;">★ ' + Number(r.rating).toFixed(1) + '</span>' +
+                    '<a href="restaurants.html" class="btn btn-secondary" style="padding:4px 10px; font-size:0.8rem;">View Menu</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        } else {
+          restosGrid.innerHTML = '<p style="color:#64748b; font-size:0.9rem;">Explore our curated <a href="restaurants.html" style="color:#0f766e; font-weight:700;">Jharkhand food &amp; dining guide</a>.</p>';
+        }
+
+        // Related Destinations
+        var relatedList = document.getElementById("destRelatedList");
+        if (d.related_destinations && d.related_destinations.length) {
+          relatedList.innerHTML = d.related_destinations.map(function(rd) {
+            return (
+              '<a href="destination-details.html?id=' + rd.id + '" style="display:flex; gap:12px; align-items:center; text-decoration:none; padding:8px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0; transition:all 0.2s;">' +
+                '<img src="' + escapeHtml(rd.image_url) + '" style="width:65px; height:50px; border-radius:6px; object-fit:cover;">' +
+                '<div>' +
+                  '<strong style="color:#0f766e; font-size:0.9rem; display:block;">' + escapeHtml(rd.name) + '</strong>' +
+                  '<span style="font-size:0.76rem; color:#64748b;">📍 ' + escapeHtml(rd.district) + ' • ' + escapeHtml(rd.category) + '</span>' +
+                '</div>' +
+              '</a>'
+            );
+          }).join("");
+        }
+
+        // Show content
+        document.getElementById("destLoadingState").classList.add("hidden");
+        document.getElementById("destMainContent").classList.remove("hidden");
+
+      } catch (err) {
+        console.error("Error loading destination details:", err);
+        document.getElementById("destLoadingState").innerHTML =
+          '<div style="color:#dc2626;">Destination could not be loaded. <br><a href="index.html#explorer" class="btn btn-dark" style="margin-top:12px; display:inline-block;">Return to Destinations</a></div>';
+      }
+    }
+
+    setupSession();
+    loadDestination();
+  </script>
+</body>
+</html>

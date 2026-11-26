@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details &amp; Room Booking | Jharkhand Smart Tourism</title>
+  
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    /* Critical modal styling */
+    .hotel-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .hotel-modal-overlay.hidden {
+      display: none !important;
+    }
+    .hotel-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .payment-opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+    .payment-opt-btn.active, .payment-opt-btn:hover {
+      border-color: #0f766e;
+      background: #f0fdfa;
+    }
+    .payment-opt-btn input {
+      margin: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="travel-top-bar">
+    <div class="container travel-top-bar-inner">
+      <div class="top-bar-left">
+        <a href="tel:1363" class="top-bar-link">📞 Tourist Helpline: 1363 / +91 94311 02345</a>
+        <a href="mailto:info@jharkhandtourism.gov.in" class="top-bar-link">✉️ info@jharkhandtourism.gov.in</a>
+      </div>
+      <div class="top-bar-right">
+        <span>🏨 Verified Stays &amp; 48-hr Free Cancellation</span>
+        <span id="authNavSlotTop">
+          <a href="login.html" class="top-bar-link">👤 Login / Register</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-travel-header">
+    <div class="container">
+      <nav class="main-travel-nav">
+        <a href="index.html" class="travel-brand">
+          <div class="brand-emblem">🌿</div>
+          <div>
+            <div class="brand-title">Jharkhand Holidays</div>
+            <div class="brand-subtitle">Smart Eco &amp; Cultural Tourism</div>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          ☰
+        </button>
+
+        <ul class="travel-nav-menu" id="travelNavMenu">
+          <li class="travel-nav-item"><a href="index.html">Home</a></li>
+          <li class="travel-nav-item"><a href="destinations.html">Destinations</a></li>
+          <li class="travel-nav-item"><a href="packages.html">Tour Packages</a></li>
+          <li class="travel-nav-item"><a href="hotels.html" class="active">Hotels</a></li>
+          <li class="travel-nav-item"><a href="restaurants.html">Restaurants</a></li>
+          <li class="travel-nav-item"><a href="plan-trip.html">Plan Your Trip</a></li>
+          <li class="travel-nav-item"><a href="about.html">About Us</a></li>
+          <li class="travel-nav-item"><a href="contact.html">Contact</a></li>
+          <li class="travel-nav-item" id="authNavSlot">
+            <a href="login.html" class="btn btn-dark" style="color: #ffffff; padding: 6px 16px; font-size: 0.85rem;">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Bar -->
+  <div style="background: #0f2c22; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+    <div class="container" style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #93c5fd;">
+      <a href="index.html" style="color: #cbd5e1; text-decoration: none;">Home</a>
+      <span>/</span>
+      <a href="hotels.html" style="color: #cbd5e1; text-decoration: none;">Hotels &amp; Stays</a>
+      <span>/</span>
+      <span id="breadcrumbHotelName" style="color: #fde047; font-weight: 600;">Loading...</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        
+        <!-- Loading State -->
+        <div id="detailsLoading" style="text-align: center; padding: 60px 20px; color: #64748b;">
+          <div style="font-size: 2.4rem; margin-bottom: 12px;">⏳</div>
+          <p style="font-size: 1.1rem; font-weight: 600;">Fetching hotel details, room tariffs, and live availability...</p>
+        </div>
+
+        <!-- Main Details Content -->
+        <div id="hotelDetailsContent" class="hidden">
+          
+          <!-- Title & Badges Bar -->
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 18px;">
+            <div>
+              <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;">
+                <span id="hotelTypeBadge" class="artisan-shg-badge" style="background: #0f766e; color: #ffffff; border: none;">Eco Resort</span>
+                <span id="hotelDistrictBadge" class="artisan-shg-badge" style="background: #ccfbf1; color: #0f766e; border-color: #99f6e4;">📍 Latehar</span>
+                <span id="hotelRatingBadge" style="background: #fef08a; color: #854d0e; padding: 3px 10px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;">
+                  ★ 4.8 Guest Rating
+                </span>
+              </div>
+              <h2 id="hotelName" style="font-size: 2.1rem; color: #0f766e; margin: 0 0 6px 0;">Hotel Name</h2>
+              <p id="hotelAddress" style="color: #64748b; font-size: 0.95rem; margin: 0;">
+                📌 Pine View Point, Netarhat Plateau, Latehar, Jharkhand - 829221
+              </p>
+            </div>
+            <div>
+              <a href="#bookingSection" class="btn btn-dark" style="padding: 10px 20px; font-size: 0.95rem;">
+                ⚡ Check Rates &amp; Book
+              </a>
+            </div>
+          </div>
+
+          <!-- 2-Column Details Layout -->
+          <div class="hotel-details-layout">
+            
+            <!-- Left Column: Media Gallery, Rooms, Amenities, Policies -->
+            <div class="hotel-details-left">
+              
+              <!-- Gallery Component -->
+              <div class="hotel-gallery-container">
+                <div class="hotel-gallery-main">
+                  <img id="mainGalleryImg" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000&auto=format&fit=crop" alt="Hotel View">
+                </div>
+                <div class="hotel-gallery-thumbs" id="galleryThumbs">
+                  <!-- Thumbnails populated by JS -->
+                </div>
+              </div>
+
+              <!-- About & Description -->
+              <div class="tool-card" style="margin-bottom: 24px;">
+                <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 12px; font-size: 1.25rem;">About this Property</h3>
+                <p id="hotelDescription" style="color: #334155; line-height: 1.7; font-size: 0.95rem; margin-bottom: 16px;">
+                  Description text...
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 0.88rem;">
+                  <div>
+                    <span style="color: #64748b; display: block; margin-bottom: 2px;">🕒 Check-in Time:</span>
+                    <strong style="color: #0f766e;">12:00 PM (Early check-in subject to availability)</strong>
+                  </div>
+                  <div>
+                    <span style="color: #64748b; display: block; margin-bottom: 2px;">🕚 Check-out Time:</span>
+                    <strong style="color: #0f766e;">11:00 AM</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Amenities Grid -->
+              <div class="tool-card" style="margin-bottom: 24px;">
+                <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 14px; font-size: 1.25rem;">Property Amenities &amp; Services</h3>
+                <div id="amenitiesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Available Room Types Section -->
+              <div class="room-types-section" id="roomsSection">
+                <h3 style="color: #0f766e; margin-top: 0; margin-bottom: 6px; font-size: 1.35rem;">Available Room Types &amp; Tariffs</h3>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 18px;">
+                  Choose your room type below. Live inventory is verified against real bookings to prevent overbooking.
+                </p>
+
+                <div id="roomsContainer">
+                  <!-- Room Cards populated by JS -->
+                </div>
+              </div>
+
+              <!-- Hotel & Eco Guidelines -->
+              <div class="tool-card" style="margin-top: 24px; border-left: 4px solid #0f766e;">
+                <h4 style="color: #0f766e; margin-top: 0; margin-bottom: 10px;">🌿 Eco-Stay Guidelines &amp; Policies</h4>
+                <ul style="padding-left: 18px; margin: 0; color: #475569; font-size: 0.88rem; line-height: 1.6;">
+                  <li><strong>Free Cancellation:</strong> Full refund if cancelled up to 48 hours before scheduled check-in date.</li>
+                  <li><strong>Responsible Eco-Travel:</strong> Help us maintain zero plastic waste in protected forest sanctuaries. Ro drinking water refill stations are provided free of cost.</li>
+                  <li><strong>Local Cuisine:</strong> Fresh organic local Jharkhand meals (Litti Chokha, Dhuska, Rugda curry) prepared on request.</li>
+                  <li><strong>Identification:</strong> Government-issued Photo ID (Aadhaar, Passport, Voter ID) required at check-in for all adult guests.</li>
+                </ul>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Sticky Booking Widget -->
+            <div class="hotel-details-right" id="bookingSection">
+              <div class="booking-widget-card">
+                <h3>⚡ Reserve Your Stay</h3>
+
+                <!-- Dates Picker -->
+                <div class="hotel-filter-group" style="margin-bottom: 12px;">
+                  <label for="checkinInput">📅 Check-in Date</label>
+                  <input type="date" id="checkinInput">
+                </div>
+
+                <div class="hotel-filter-group" style="margin-bottom: 12px;">
+                  <label for="checkoutInput">📅 Check-out Date</label>
+                  <input type="date" id="checkoutInput">
+                </div>
+
+                <!-- Room Type Selector -->
+                <div class="hotel-filter-group" style="margin-bottom: 12px;">
+                  <label for="roomTypeSelect">🛏️ Selected Room Type</label>
+                  <select id="roomTypeSelect">
+                    <!-- Populated by JS -->
+                  </select>
+                </div>
+
+                <!-- Rooms and Guests Count -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+                  <div class="hotel-filter-group">
+                    <label for="numRoomsInput">🚪 Rooms</label>
+                    <input type="number" id="numRoomsInput" value="1" min="1" max="10">
+                  </div>
+                  <div class="hotel-filter-group">
+                    <label for="numGuestsInput">👥 Guests</label>
+                    <input type="number" id="numGuestsInput" value="2" min="1" max="20">
+                  </div>
+                </div>
+
+                <!-- Live Availability Badge -->
+                <div id="availabilityNotice" class="avail-badge available">
+                  🟢 Checking live inventory...
+                </div>
+
+                <!-- Price Calculation Breakdown -->
+                <div class="fare-breakdown-box">
+                  <div class="fare-row">
+                    <span>Room Rate (<span id="calcNightsLabel">1 night</span>):</span>
+                    <strong id="calcBaseRate">₹0</strong>
+                  </div>
+                  <div class="fare-row">
+                    <span>Rooms:</span>
+                    <strong id="calcRoomsLabel">1</strong>
+                  </div>
+                  <div class="fare-row">
+                    <span>Subtotal:</span>
+                    <strong id="calcSubtotal">₹0</strong>
+                  </div>
+                  <div class="fare-row">
+                    <span>Taxes &amp; Eco Cess (12%):</span>
+                    <strong id="calcTaxes">₹0</strong>
+                  </div>
+                  <div class="fare-row fare-total">
+                    <span>Total Amount Payable:</span>
+                    <span id="calcGrandTotal">₹0</span>
+                  </div>
+                </div>
+
+                <!-- Guest Information Form -->
+                <div style="margin-bottom: 16px;">
+                  <h4 style="font-size: 0.95rem; color: #334155; margin: 0 0 10px 0; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+                    Lead Guest Information
+                  </h4>
+
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="guestNameInput">Full Name *</label>
+                    <input type="text" id="guestNameInput" placeholder="Enter primary guest name" required>
+                  </div>
+
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="guestEmailInput">Email Address *</label>
+                    <input type="email" id="guestEmailInput" placeholder="name@example.com" required>
+                  </div>
+
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="guestPhoneInput">Mobile Number (WhatsApp) *</label>
+                    <input type="tel" id="guestPhoneInput" placeholder="+91 98765 43210" required>
+                  </div>
+
+                  <div class="hotel-filter-group" style="margin-bottom: 8px;">
+                    <label for="guestRequestsInput">Special Requests (Optional)</label>
+                    <input type="text" id="guestRequestsInput" placeholder="e.g. Ground floor room, late check-in">
+                  </div>
+                </div>
+
+                <!-- Submit Booking Button -->
+                <button type="button" id="bookNowBtn" class="btn btn-dark" style="width: 100%; padding: 12px; font-size: 1rem; font-weight: 700;" onclick="openPaymentModal()">
+                  🔒 Reserve &amp; Pay Now
+                </button>
+                <p id="bookingErrorMsg" style="color: #dc2626; font-size: 0.85rem; font-weight: 600; margin-top: 8px; text-align: center;"></p>
+                <div style="font-size: 0.76rem; color: #64748b; text-align: center; margin-top: 10px;">
+                  🛡️ Instant confirmation • Safe SSL 256-bit encryption
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Checkout & Simulated Payment Modal -->
+  <div id="paymentModalOverlay" class="hotel-modal-overlay hidden">
+    <div class="hotel-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="margin: 0; color: #0f766e; font-size: 1.3rem;">Complete Hotel Reservation</h3>
+        <button type="button" onclick="closePaymentModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b;">&times;</button>
+      </div>
+
+      <!-- Payment Summary View -->
+      <div id="paymentModalForm">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 0.9rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: #64748b;">Property:</span>
+            <strong id="modalHotelName" style="color: #0f766e;">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: #64748b;">Room Type:</span>
+            <span id="modalRoomType">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: #64748b;">Dates &amp; Nights:</span>
+            <span id="modalDates">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: #64748b;">Lead Guest:</span>
+            <span id="modalGuest">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; border-top: 1px dashed #cbd5e1; padding-top: 6px; margin-top: 6px; font-weight: 700; color: #0f766e; font-size: 1.05rem;">
+            <span>Grand Total:</span>
+            <span id="modalGrandTotal">₹0</span>
+          </div>
+        </div>
+
+        <h4 style="font-size: 0.95rem; color: #334155; margin-bottom: 10px;">Select Secure Payment Method:</h4>
+
+        <label class="payment-opt-btn active" id="optUpi">
+          <input type="radio" name="payMethod" value="UPI" checked onclick="selectPayMethod('UPI')">
+          <div>
+            <strong>📱 UPI (Google Pay, PhonePe, Paytm, BHIM)</strong>
+            <div style="font-size: 0.78rem; color: #64748b;">Scan QR Code or approve in your UPI app</div>
+          </div>
+        </label>
+
+        <label class="payment-opt-btn" id="optCard">
+          <input type="radio" name="payMethod" value="Card" onclick="selectPayMethod('Card')">
+          <div>
+            <strong>💳 Credit / Debit Card (Visa, RuPay, Mastercard)</strong>
+            <div style="font-size: 0.78rem; color: #64748b;">Safe 3D Secure verification</div>
+          </div>
+        </label>
+
+        <label class="payment-opt-btn" id="optNetBanking">
+          <input type="radio" name="payMethod" value="NetBanking" onclick="selectPayMethod('NetBanking')">
+          <div>
+            <strong>🏛️ NetBanking (SBI, HDFC, ICICI, PNB)</strong>
+            <div style="font-size: 0.78rem; color: #64748b;">Direct bank transfer gateway</div>
+          </div>
+        </label>
+
+        <div style="margin-top: 18px;">
+          <button type="button" id="confirmPaymentBtn" class="btn btn-dark" style="width: 100%; padding: 12px; font-size: 1rem; font-weight: 700;" onclick="submitBookingAndPay()">
+            Pay <span id="btnPayAmount">₹0</span> &amp; Confirm Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- Processing State -->
+      <div id="paymentProcessing" class="hidden" style="text-align: center; padding: 40px 10px;">
+        <div style="font-size: 3rem; margin-bottom: 12px;">⏳</div>
+        <h4 style="color: #0f766e; margin-bottom: 6px;">Processing Payment &amp; Reserving Inventory...</h4>
+        <p style="color: #64748b; font-size: 0.9rem;">Verifying dates and generating your confirmed booking voucher. Please do not refresh.</p>
+      </div>
+
+      <!-- Confirmation / Success State -->
+      <div id="paymentSuccess" class="hidden" style="text-align: center; padding: 20px 0;">
+        <div style="font-size: 3.5rem; margin-bottom: 10px; color: #16a34a;">✅</div>
+        <h3 style="color: #0f766e; margin-bottom: 6px; font-size: 1.4rem;">Booking Confirmed!</h3>
+        <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 16px;">
+          Your stay in Jharkhand has been successfully reserved and paid.
+        </p>
+
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 16px; text-align: left; margin-bottom: 20px; font-size: 0.9rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: #166534; font-weight: 600;">Booking Reference ID:</span>
+            <strong id="confBookingRef" style="color: #0f766e; font-family: monospace; font-size: 1rem;">HB-JHK-123456</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: #64748b;">Hotel:</span>
+            <span id="confHotelName">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: #64748b;">Room Type:</span>
+            <span id="confRoomType">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: #64748b;">Check-in / Out:</span>
+            <span id="confDates">-</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: #64748b;">Amount Paid:</span>
+            <strong id="confAmount" style="color: #16a34a;">₹0 (Paid)</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: #64748b;">Payment Ref:</span>
+            <span id="confPaymentId" style="font-family: monospace; color: #475569;">PAY-123</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-dark" style="flex: 1;" onclick="downloadVoucherPdf()">
+            📄 Download PDF Voucher
+          </button>
+          <a href="my-bookings.html" class="btn btn-secondary" style="flex: 1; text-align: center; text-decoration: none;">
+            📋 Go to My Bookings
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modern Footer -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-columns-grid">
+        <div class="footer-col">
+          <div class="footer-brand">🌿 Jharkhand Holidays</div>
+          <p>
+            Official Smart Digital Platform promoting eco and cultural tourism across Jharkhand's forests, waterfalls, and sacred heritage.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Holiday Planning</h4>
+          <ul>
+            <li><a href="packages.html">Tour Packages</a></li>
+            <li><a href="index.html#explorer">Destinations</a></li>
+            <li><a href="hotels.html">Verified Hotels</a></li>
+            <li><a href="restaurants.html">Jharkhand Dining</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Helplines &amp; Safety</h4>
+          <ul>
+            <li>Tourist Police: 1363</li>
+            <li>Police SOS: 112</li>
+            <li>Ambulance: 108</li>
+            <li>Email: info@jharkhandtourism.gov.in</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Responsible Travel</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 12px;">
+            Support rural tribal Self-Help Groups and preserve our sal forests. Zero single-use plastic.
+          </p>
+          <a href="index.html#ecotourism" class="btn btn-secondary" style="font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+            Eco Guidelines ➔
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div>© 2026 Smart Tourism Jharkhand Initiative • Vocal for Local • All Rights Reserved</div>
+        <a href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" style="color: #38bdf8; text-decoration: none;">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API_BASE = "http://127.0.0.1:3000";
+    var hotelData = null;
+    var selectedRoomId = null;
+    var isRoomAvailable = true;
+    var currentConfirmedBooking = null;
+
+    // Mobile nav toggle
+    var toggleBtn = document.getElementById("mobileNavToggle");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function() {
+        document.getElementById("travelNavMenu").classList.toggle("mobile-open");
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Format currency
+    function formatINR(val) {
+      return "₹" + Number(val || 0).toLocaleString("en-IN");
+    }
+
+    // Auth Session setup
+    function setupUserSession() {
+      var authSlot = document.getElementById("authNavSlot");
+      var authSlotTop = document.getElementById("authNavSlotTop");
+
+      var rawUser = localStorage.getItem("user");
+      var user = null;
+      try {
+        user = rawUser ? JSON.parse(rawUser) : null;
+      } catch (_e) {}
+
+      if (user && user.name) {
+        if (authSlotTop) {
+          authSlotTop.innerHTML = '<span style="color:#fde047; font-weight:700;">👤 ' + escapeHtml(user.name) + '</span>';
+        }
+        if (authSlot) {
+          authSlot.innerHTML =
+            '<div class="nav-user-badge">' +
+              '<span>👤 <span class="nav-user-name">' + escapeHtml(user.name) + '</span></span>' +
+              '<button id="logoutBtn" type="button" class="nav-logout-btn" title="Logout">Logout</button>' +
+            '</div>';
+        }
+
+        // Prepopulate guest fields
+        var nameInput = document.getElementById("guestNameInput");
+        var emailInput = document.getElementById("guestEmailInput");
+        if (nameInput && !nameInput.value) nameInput.value = user.name || "";
+        if (emailInput && !emailInput.value) emailInput.value = user.email || "";
+
+        var logoutBtn = document.getElementById("logoutBtn");
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", function () {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            setupUserSession();
+          });
+        }
+      } else {
+        if (authSlotTop) {
+          authSlotTop.innerHTML = '<a href="login.html" class="top-bar-link">👤 Login / Register</a>';
+        }
+        if (authSlot) {
+          authSlot.innerHTML = '<a href="login.html" class="btn btn-dark" style="color:#ffffff; padding:6px 16px; font-size:0.85rem;">Login</a>';
+        }
+      }
+    }
+
+    // Initialize Default Dates (Tomorrow to +2 Days)
+    function initDefaultDates() {
+      var tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+
+      var dayAfter = new Date();
+      dayAfter.setDate(dayAfter.getDate() + 3);
+
+      var checkinStr = tomorrow.toISOString().split("T")[0];
+      var checkoutStr = dayAfter.toISOString().split("T")[0];
+
+      var checkinEl = document.getElementById("checkinInput");
+      var checkoutEl = document.getElementById("checkoutInput");
+
+      // Set min date = today
+      var todayStr = new Date().toISOString().split("T")[0];
+      checkinEl.min = todayStr;
+      checkinEl.value = checkinStr;
+
+      checkoutEl.min = checkinStr;
+      checkoutEl.value = checkoutStr;
+
+      checkinEl.addEventListener("change", function () {
+        var newCheckin = new Date(this.value);
+        var minCheckout = new Date(newCheckin);
+        minCheckout.setDate(minCheckout.getDate() + 1);
+        checkoutEl.min = minCheckout.toISOString().split("T")[0];
+
+        if (new Date(checkoutEl.value) <= newCheckin) {
+          checkoutEl.value = minCheckout.toISOString().split("T")[0];
+        }
+        recalculateAndCheckAvailability();
+      });
+
+      checkoutEl.addEventListener("change", function () {
+        recalculateAndCheckAvailability();
+      });
+    }
+
+    // Load hotel details by ID
+    async function loadHotelDetails() {
+      var params = new URLSearchParams(window.location.search);
+      var hotelId = params.get("id") || "1";
+
+      try {
+        var res = await fetch(API_BASE + "/api/hotels/" + hotelId);
+        if (!res.ok) throw new Error("Hotel not found");
+        hotelData = await res.json();
+
+        renderHotelPage(hotelData);
+      } catch (err) {
+        console.error("Error loading hotel details:", err);
+        document.getElementById("detailsLoading").innerHTML =
+          '<div style="color: #dc2626; font-size: 1.2rem;">⚠️ Unable to load hotel information. <br><a href="hotels.html" class="btn btn-dark" style="margin-top: 12px; display:inline-block;">Return to Hotels List</a></div>';
+      }
+    }
+
+    function renderHotelPage(h) {
+      document.title = h.name + " - Jharkhand Eco Stays";
+      document.getElementById("breadcrumbHotelName").textContent = h.name;
+      document.getElementById("hotelName").textContent = h.name;
+      document.getElementById("hotelAddress").textContent = "📌 " + h.address;
+      document.getElementById("hotelTypeBadge").textContent = h.hotel_type || "Eco Resort";
+      document.getElementById("hotelDistrictBadge").textContent = "📍 " + h.district;
+      document.getElementById("hotelRatingBadge").textContent = "★ " + (h.rating ? Number(h.rating).toFixed(1) : "4.8") + " Guest Rating";
+      document.getElementById("hotelDescription").textContent = h.description;
+
+      // Gallery Images
+      var images = [h.image_url];
+      if (h.gallery_images && Array.isArray(h.gallery_images)) {
+        images = images.concat(h.gallery_images);
+      }
+      var uniqueImages = Array.from(new Set(images.filter(Boolean)));
+      if (uniqueImages.length === 0) {
+        uniqueImages = ["https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000&auto=format&fit=crop"];
+      }
+
+      var mainImg = document.getElementById("mainGalleryImg");
+      mainImg.src = uniqueImages[0];
+
+      var thumbsContainer = document.getElementById("galleryThumbs");
+      thumbsContainer.innerHTML = uniqueImages.map(function (url, index) {
+        return (
+          '<div class="hotel-gallery-thumb ' + (index === 0 ? "active" : "") + '" onclick="switchMainImage(\'' + url + '\', this)">' +
+            '<img src="' + escapeHtml(url) + '" alt="Thumb ' + (index + 1) + '">' +
+          '</div>'
+        );
+      }).join("");
+
+      // Amenities List
+      var amenities = (h.amenities || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+      var amenitiesGrid = document.getElementById("amenitiesGrid");
+      amenitiesGrid.innerHTML = amenities.map(function (item) {
+        return (
+          '<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: #334155;">' +
+            '<span style="color: #0f766e;">✔</span> ' + escapeHtml(item) +
+          '</div>'
+        );
+      }).join("");
+
+      // Room Types
+      renderRoomTypes(h.rooms || []);
+
+      // Populate Room Type Select in Booking Widget
+      var roomSelect = document.getElementById("roomTypeSelect");
+      roomSelect.innerHTML = (h.rooms || []).map(function (r) {
+        return '<option value="' + r.id + '" data-price="' + r.price_per_night + '" data-capacity="' + r.capacity + '" data-rooms="' + r.total_rooms + '">' +
+          escapeHtml(r.room_type_name) + ' - ' + formatINR(r.price_per_night) + ' / night' +
+        '</option>';
+      }).join("");
+
+      if (h.rooms && h.rooms.length > 0) {
+        selectedRoomId = h.rooms[0].id;
+      }
+
+      roomSelect.addEventListener("change", function () {
+        selectedRoomId = parseInt(this.value, 10);
+        highlightSelectedRoomCard(selectedRoomId);
+        recalculateAndCheckAvailability();
+      });
+
+      // Show content
+      document.getElementById("detailsLoading").classList.add("hidden");
+      document.getElementById("hotelDetailsContent").classList.remove("hidden");
+
+      recalculateAndCheckAvailability();
+    }
+
+    // Switch Main Gallery Image
+    window.switchMainImage = function (url, thumbEl) {
+      document.getElementById("mainGalleryImg").src = url;
+      document.querySelectorAll(".hotel-gallery-thumb").forEach(function (t) {
+        t.classList.remove("active");
+      });
+      if (thumbEl) thumbEl.classList.add("active");
+    };
+
+    // Render Room Types Cards
+    function renderRoomTypes(rooms) {
+      var container = document.getElementById("roomsContainer");
+      if (!rooms.length) {
+        container.innerHTML = '<p style="color: #64748b;">No room types defined for this property yet.</p>';
+        return;
+      }
+
+      container.innerHTML = rooms.map(function (r, index) {
+        var isSelected = index === 0;
+        var roomAmenities = (r.amenities || "King Bed, Mountain View, Attached Bath, Hot Water, Room Service").split(",").map(function (s) { return s.trim(); });
+        var amenityTags = roomAmenities.map(function (a) {
+          return '<span class="hotel-amenity-tag" style="background:#f1f5f9; color:#475569; border-color:#e2e8f0;">' + escapeHtml(a) + '</span>';
+        }).join("");
+
+        var fallbackRoomImg = "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&auto=format&fit=crop";
+
+        return (
+          '<div class="room-type-card ' + (isSelected ? "selected" : "") + '" id="roomCard_' + r.id + '">' +
+            '<div class="room-type-thumb">' +
+              '<img src="' + escapeHtml(r.image_url || fallbackRoomImg) + '" alt="' + escapeHtml(r.room_type_name) + '" onerror="this.src=\'' + fallbackRoomImg + '\'">' +
+            '</div>' +
+            '<div class="room-type-info">' +
+              '<h4>' + escapeHtml(r.room_type_name) + '</h4>' +
+              '<p>👥 Max ' + r.capacity + ' Guests • ' + (r.bed_type || "1 King / Twin Beds") + ' • ' + r.total_rooms + ' total rooms</p>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:6px;">' + amenityTags + '</div>' +
+            '</div>' +
+            '<div class="room-type-pricing">' +
+              '<div style="font-size: 1.35rem; font-weight: 800; color: #0f766e;">' + formatINR(r.price_per_night) + '<span style="font-size:0.75rem; color:#64748b; font-weight:500;"> / night</span></div>' +
+              '<button type="button" class="btn ' + (isSelected ? "btn-dark" : "btn-secondary") + '" style="padding: 8px 14px; font-size: 0.85rem;" onclick="selectRoom(' + r.id + ')">' +
+                (isSelected ? "Selected ✔" : "Select Room") +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    // Select Room from Card
+    window.selectRoom = function (roomId) {
+      selectedRoomId = roomId;
+      var roomSelect = document.getElementById("roomTypeSelect");
+      roomSelect.value = roomId;
+      highlightSelectedRoomCard(roomId);
+      recalculateAndCheckAvailability();
+
+      // Smooth scroll to booking widget on mobile
+      if (window.innerWidth < 960) {
+        document.getElementById("bookingSection").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    function highlightSelectedRoomCard(roomId) {
+      document.querySelectorAll(".room-type-card").forEach(function (card) {
+        card.classList.remove("selected");
+        var btn = card.querySelector("button");
+        if (btn) {
+          btn.className = "btn btn-secondary";
+          btn.textContent = "Select Room";
+        }
+      });
+
+      var activeCard = document.getElementById("roomCard_" + roomId);
+      if (activeCard) {
+        activeCard.classList.add("selected");
+        var btn = activeCard.querySelector("button");
+        if (btn) {
+          btn.className = "btn btn-dark";
+          btn.textContent = "Selected ✔";
+        }
+      }
+    }
+
+    // Recalculate Live Fare & Availability
+    async function recalculateAndCheckAvailability() {
+      var checkin = document.getElementById("checkinInput").value;
+      var checkout = document.getElementById("checkoutInput").value;
+      var numRooms = parseInt(document.getElementById("numRoomsInput").value, 10) || 1;
+      var numGuests = parseInt(document.getElementById("numGuestsInput").value, 10) || 1;
+      var roomSelect = document.getElementById("roomTypeSelect");
+      var selectedOption = roomSelect.options[roomSelect.selectedIndex];
+
+      if (!selectedOption || !checkin || !checkout) return;
+
+      var pricePerNight = parseFloat(selectedOption.getAttribute("data-price")) || 0;
+      var roomId = parseInt(roomSelect.value, 10);
+
+      // Nights calculation
+      var d1 = new Date(checkin);
+      var d2 = new Date(checkout);
+      var diffTime = d2.getTime() - d1.getTime();
+      var nights = Math.max(1, Math.round(diffTime / (1000 * 3600 * 24)));
+
+      if (d2 <= d1) {
+        document.getElementById("availabilityNotice").className = "avail-badge unavailable";
+        document.getElementById("availabilityNotice").textContent = "⚠️ Check-out date must be after check-in date";
+        isRoomAvailable = false;
+        document.getElementById("bookNowBtn").disabled = true;
+        return;
+      }
+
+      // Live Fare Breakdown
+      var subtotal = nights * pricePerNight * numRooms;
+      var taxes = Math.round(subtotal * 0.12);
+      var grandTotal = subtotal + taxes;
+
+      document.getElementById("calcNightsLabel").textContent = nights + (nights === 1 ? " night" : " nights");
+      document.getElementById("calcBaseRate").textContent = formatINR(pricePerNight);
+      document.getElementById("calcRoomsLabel").textContent = numRooms + (numRooms === 1 ? " room" : " rooms");
+      document.getElementById("calcSubtotal").textContent = formatINR(subtotal);
+      document.getElementById("calcTaxes").textContent = formatINR(taxes);
+      document.getElementById("calcGrandTotal").textContent = formatINR(grandTotal);
+
+      // Check backend inventory
+      try {
+        var res = await fetch(API_BASE + "/api/hotels/" + hotelData.id + "/availability?checkin=" + encodeURIComponent(checkin) + "&checkout=" + encodeURIComponent(checkout) + "&room_id=" + roomId);
+        if (res.ok) {
+          var availData = await res.json();
+          var targetRoom = availData.room_types.find(function (r) { return r.room_id === roomId; });
+          var availableCount = targetRoom ? targetRoom.available_rooms : 0;
+
+          var badge = document.getElementById("availabilityNotice");
+          if (availableCount >= numRooms) {
+            badge.className = "avail-badge available";
+            badge.innerHTML = "🟢 Available (" + availableCount + " room" + (availableCount > 1 ? "s" : "") + " left for selected dates)";
+            isRoomAvailable = true;
+            document.getElementById("bookNowBtn").disabled = false;
+            document.getElementById("bookingErrorMsg").textContent = "";
+          } else {
+            badge.className = "avail-badge unavailable";
+            badge.innerHTML = "🔴 Only " + availableCount + " rooms available (You requested " + numRooms + ")";
+            isRoomAvailable = false;
+            document.getElementById("bookNowBtn").disabled = true;
+          }
+        }
+      } catch (err) {
+        console.error("Availability check error:", err);
+      }
+    }
+
+    // Attach listeners for input changes
+    document.getElementById("numRoomsInput").addEventListener("input", recalculateAndCheckAvailability);
+    document.getElementById("numGuestsInput").addEventListener("input", recalculateAndCheckAvailability);
+
+    // Payment method switch
+    window.selectPayMethod = function (method) {
+      document.querySelectorAll(".payment-opt-btn").forEach(function (btn) {
+        btn.classList.remove("active");
+      });
+      if (method === "UPI") document.getElementById("optUpi").classList.add("active");
+      if (method === "Card") document.getElementById("optCard").classList.add("active");
+      if (method === "NetBanking") document.getElementById("optNetBanking").classList.add("active");
+    };
+
+    // Open Payment Modal
+    window.openPaymentModal = function () {
+      var guestName = document.getElementById("guestNameInput").value.trim();
+      var guestEmail = document.getElementById("guestEmailInput").value.trim();
+      var guestPhone = document.getElementById("guestPhoneInput").value.trim();
+
+      if (!guestName || !guestEmail || !guestPhone) {
+        document.getElementById("bookingErrorMsg").textContent = "⚠️ Please fill in all guest contact details before proceeding.";
+        document.getElementById("guestNameInput").focus();
+        return;
+      }
+
+      if (!isRoomAvailable) {
+        document.getElementById("bookingErrorMsg").textContent = "⚠️ Selected room is currently sold out for these dates.";
+        return;
+      }
+
+      document.getElementById("bookingErrorMsg").textContent = "";
+
+      var roomSelect = document.getElementById("roomTypeSelect");
+      var selectedRoomText = roomSelect.options[roomSelect.selectedIndex].text.split(" - ")[0];
+      var checkin = document.getElementById("checkinInput").value;
+      var checkout = document.getElementById("checkoutInput").value;
+      var grandTotalText = document.getElementById("calcGrandTotal").textContent;
+
+      document.getElementById("modalHotelName").textContent = hotelData.name;
+      document.getElementById("modalRoomType").textContent = selectedRoomText;
+      document.getElementById("modalDates").textContent = checkin + " to " + checkout;
+      document.getElementById("modalGuest").textContent = guestName + " (" + guestPhone + ")";
+      document.getElementById("modalGrandTotal").textContent = grandTotalText;
+      document.getElementById("btnPayAmount").textContent = grandTotalText;
+
+      // Show modal in initial form view
+      document.getElementById("paymentModalForm").classList.remove("hidden");
+      document.getElementById("paymentProcessing").classList.add("hidden");
+      document.getElementById("paymentSuccess").classList.add("hidden");
+      document.getElementById("paymentModalOverlay").classList.remove("hidden");
+    };
+
+    window.closePaymentModal = function () {
+      document.getElementById("paymentModalOverlay").classList.add("hidden");
+    };
+
+    // Submit Booking & Pay
+    window.submitBookingAndPay = async function () {
+      var checkin = document.getElementById("checkinInput").value;
+      var checkout = document.getElementById("checkoutInput").value;
+      var numRooms = parseInt(document.getElementById("numRoomsInput").value, 10) || 1;
+      var numGuests = parseInt(document.getElementById("numGuestsInput").value, 10) || 1;
+      var guestName = document.getElementById("guestNameInput").value.trim();
+      var guestEmail = document.getElementById("guestEmailInput").value.trim();
+      var guestPhone = document.getElementById("guestPhoneInput").value.trim();
+      var specialRequests = document.getElementById("guestRequestsInput").value.trim();
+      var paymentMethod = document.querySelector('input[name="payMethod"]:checked').value;
+
+      document.getElementById("paymentModalForm").classList.add("hidden");
+      document.getElementById("paymentProcessing").classList.remove("hidden");
+
+      var token = localStorage.getItem("token") || "";
+
+      try {
+        // Step 1: Create booking on backend
+        var bookingPayload = {
+          hotel_id: hotelData.id,
+          room_id: selectedRoomId,
+          checkin_date: checkin,
+          checkout_date: checkout,
+          num_rooms: numRooms,
+          num_guests: numGuests,
+          guest_name: guestName,
+          guest_email: guestEmail,
+          guest_phone: guestPhone,
+          special_requests: specialRequests
+        };
+
+        var createRes = await fetch(API_BASE + "/api/hotel-bookings", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": token ? "Bearer " + token : ""
+          },
+          body: JSON.stringify(bookingPayload)
+        });
+
+        if (!createRes.ok) {
+          var errJson = await createRes.json();
+          throw new Error(errJson.error || "Failed to create booking");
+        }
+
+        var bookingResult = await createRes.json();
+        var bookingId = bookingResult.booking.id;
+
+        // Step 2: Simulate Razorpay payment confirmation
+        var payRes = await fetch(API_BASE + "/api/hotel-bookings/" + bookingId + "/pay", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": token ? "Bearer " + token : ""
+          },
+          body: JSON.stringify({
+            payment_method: paymentMethod,
+            payment_id: "PAY-RAZOR-" + Date.now().toString(36).toUpperCase()
+          })
+        });
+
+        var payResult = await payRes.json();
+        currentConfirmedBooking = payResult.booking;
+
+        // Populate Confirmation Screen
+        document.getElementById("confBookingRef").textContent = currentConfirmedBooking.booking_ref;
+        document.getElementById("confHotelName").textContent = currentConfirmedBooking.hotel_name || hotelData.name;
+        document.getElementById("confRoomType").textContent = (currentConfirmedBooking.room_type_name || "Room") + " (" + currentConfirmedBooking.num_rooms + " room/s)";
+        document.getElementById("confDates").textContent = currentConfirmedBooking.checkin_date + " to " + currentConfirmedBooking.checkout_date + " (" + currentConfirmedBooking.total_nights + " nights)";
+        document.getElementById("confAmount").textContent = formatINR(currentConfirmedBooking.total_amount) + " (Paid via " + paymentMethod + ")";
+        document.getElementById("confPaymentId").textContent = currentConfirmedBooking.payment_id;
+
+        // Switch to success view
+        document.getElementById("paymentProcessing").classList.add("hidden");
+        document.getElementById("paymentSuccess").classList.remove("hidden");
+
+        // Re-check inventory for remaining rooms
+        recalculateAndCheckAvailability();
+
+      } catch (err) {
+        console.error("Booking error:", err);
+        alert("Booking could not be completed: " + err.message);
+        document.getElementById("paymentProcessing").classList.add("hidden");
+        document.getElementById("paymentModalForm").classList.remove("hidden");
+      }
+    };
+
+    // Download PDF Voucher using jsPDF
+    window.downloadVoucherPdf = function () {
+      if (!currentConfirmedBooking) return;
+      var b = currentConfirmedBooking;
+
+      try {
+        var { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+
+        // Header Background
+        doc.setFillColor(15, 118, 110); // #0f766e
+        doc.rect(0, 0, 210, 40, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(20);
+        doc.setFont("helvetica", "bold");
+        doc.text("JHARKHAND TOURISM ECO-STAYS", 14, 20);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text("Official Hotel Reservation & Tax Invoice Voucher", 14, 28);
+        doc.text("Govt. of Jharkhand Tourism Initiative", 14, 34);
+
+        // Booking Ref Box
+        doc.setFillColor(240, 253, 250);
+        doc.setDrawColor(15, 118, 110);
+        doc.roundedRect(14, 48, 182, 24, 3, 3, "FD");
+
+        doc.setTextColor(15, 118, 110);
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "bold");
+        doc.text("BOOKING CONFIRMED (PAID)", 20, 58);
+
+        doc.setFontSize(14);
+        doc.text("Reference ID: " + b.booking_ref, 20, 66);
+
+        // Details Table
+        doc.setTextColor(51, 65, 85);
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+
+        var y = 85;
+        function printRow(label, val) {
+          doc.setFont("helvetica", "bold");
+          doc.text(label, 16, y);
+          doc.setFont("helvetica", "normal");
+          doc.text(String(val || "-"), 70, y);
+          y += 8;
+        }
+
+        printRow("Hotel Property:", b.hotel_name || hotelData.name);
+        printRow("Address:", hotelData.address || "Jharkhand");
+        printRow("District:", hotelData.district || "-");
+        printRow("Room Category:", (b.room_type_name || "Room") + " (" + (b.num_rooms || 1) + " Room/s)");
+        printRow("Check-in Date:", b.checkin_date + " (from 12:00 PM)");
+        printRow("Check-out Date:", b.checkout_date + " (until 11:00 AM)");
+        printRow("Duration:", (b.total_nights || 1) + " Night(s)");
+        printRow("Lead Guest Name:", b.guest_name);
+        printRow("Contact Phone:", b.guest_phone);
+        printRow("Contact Email:", b.guest_email);
+        printRow("Total Amount Paid:", "INR " + Number(b.total_amount).toLocaleString("en-IN"));
+        printRow("Payment Status:", "PAID (Ref: " + (b.payment_id || "Direct") + ")");
+        printRow("Booking Timestamp:", new Date(b.created_at || Date.now()).toLocaleString());
+
+        // Policy & Eco Notice
+        y += 8;
+        doc.setFillColor(248, 250, 252);
+        doc.rect(14, y, 182, 38, "F");
+
+        doc.setTextColor(15, 118, 110);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("IMPORTANT ECO-STAY GUIDELINES & CANCELLATION RULES:", 18, y + 8);
+
+        doc.setTextColor(71, 85, 105);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.text("• Present this voucher along with Government-issued Photo ID (Aadhaar / Voter ID / Passport) at check-in.", 18, y + 16);
+        doc.text("• Free cancellation is allowed up to 48 hours prior to check-in via your My Bookings dashboard.", 18, y + 22);
+        doc.text("• Zero single-use plastic zone: Please respect forest sanctuaries and sal grove reserves.", 18, y + 28);
+        doc.text("• 24x7 Jharkhand Tourism Tourist Police Helpline: 1363 / SOS: 112", 18, y + 34);
+
+        doc.save("Jharkhand-Hotel-Voucher-" + b.booking_ref + ".pdf");
+      } catch (err) {
+        console.error("PDF generation error:", err);
+        alert("Could not generate PDF: " + err.message);
+      }
+    };
+
+    // Initialize
+    setupUserSession();
+    initDefaultDates();
+    loadHotelDetails();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/index.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index.js" },
+    { "src": "/destinations", "dest": "/destinations.html" },
+    { "src": "/packages", "dest": "/packages.html" },
+    { "src": "/hotels", "dest": "/hotels.html" },
+    { "src": "/restaurants", "dest": "/restaurants.html" },
+    { "src": "/plan-trip", "dest": "/plan-trip.html" },
+    { "src": "/about", "dest": "/about.html" },
+    { "src": "/contact", "dest": "/contact.html" },
+    { "src": "/my-bookings", "dest": "/my-bookings.html" },
+    { "src": "/login", "dest": "/login.html" },
+    { "src": "/register", "dest": "/register.html" },
+    { "src": "/destination-details", "dest": "/destination-details.html" },
+    { "src": "/hotel-details", "dest": "/hotel-details.html" },
+    { "src": "/package-details", "dest": "/package-details.html" },
+    { "src": "/dashboard", "dest": "/dashboard.html" },
+    { "src": "/admin(.*)", "dest": "/admin.html" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}

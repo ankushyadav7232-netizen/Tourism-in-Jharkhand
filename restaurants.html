@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurants &amp; Dining in Jharkhand | Smart Tourism Platform</title>
+  
+  <link rel="stylesheet" href="style.css?v=3.5">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="travel-top-bar">
+    <div class="container travel-top-bar-inner">
+      <div class="top-bar-left">
+        <a href="tel:1363" class="top-bar-link">📞 Tourist Helpline: 1363 / +91 94311 02345</a>
+        <a href="mailto:info@jharkhandtourism.gov.in" class="top-bar-link">✉️ info@jharkhandtourism.gov.in</a>
+      </div>
+      <div class="top-bar-right">
+        <span>🍲 Authentic Tribal &amp; Regional Dining</span>
+        <span id="authNavSlotTop">
+          <a href="login.html" class="top-bar-link">👤 Login / Register</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-travel-header">
+    <div class="container">
+      <nav class="main-travel-nav">
+        <a href="index.html" class="travel-brand">
+          <div class="brand-emblem">🌿</div>
+          <div>
+            <div class="brand-title">Jharkhand Holidays</div>
+            <div class="brand-subtitle">Smart Eco &amp; Cultural Tourism</div>
+          </div>
+        </a>
+
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation">
+          ☰
+        </button>
+
+        <ul class="travel-nav-menu" id="travelNavMenu">
+          <li class="travel-nav-item"><a href="index.html">Home</a></li>
+          <li class="travel-nav-item"><a href="destinations.html">Destinations</a></li>
+          <li class="travel-nav-item"><a href="packages.html">Tour Packages</a></li>
+          <li class="travel-nav-item"><a href="hotels.html">Hotels</a></li>
+          <li class="travel-nav-item"><a href="restaurants.html" class="active">Restaurants</a></li>
+          <li class="travel-nav-item"><a href="plan-trip.html">Plan Your Trip</a></li>
+          <li class="travel-nav-item"><a href="about.html">About Us</a></li>
+          <li class="travel-nav-item"><a href="contact.html">Contact</a></li>
+          <li class="travel-nav-item" id="authNavSlotMain">
+            <a href="login.html" class="btn btn-dark" style="color: #ffffff; padding: 6px 16px; font-size: 0.85rem;">Login</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="travel-hero" style="min-height: 380px; padding: 60px 0 80px; background: linear-gradient(180deg, rgba(15,23,42,0.7) 0%, rgba(15,118,110,0.85) 100%), url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1600&auto=format&fit=crop') center/cover no-repeat;">
+      <div class="container travel-hero-content">
+        <span class="hero-subtag">🍲 Flavours of the Forest &amp; Plateau</span>
+        <h1 style="font-size: 2.8rem;">Restaurants &amp; Dining in Jharkhand</h1>
+        <p style="font-size: 1.1rem; max-width: 720px; margin: 0 auto;">
+          Savour piping-hot Dhuska, desi-ghee Litti Chokha, wild forest Rugda curries, dam fresh fish, and pure satvik pilgrimage thalis across Jharkhand.
+        </p>
+      </div>
+    </section>
+
+    <!-- Culinary Highlights Showcase -->
+    <section class="section" style="background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 40px 0;">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 28px;">
+          <span class="section-pill">Famous Jharkhand Gastronomy</span>
+          <h2 style="color: #0f766e; margin: 6px 0;">Must-Try Regional Delicacies</h2>
+          <p style="color: #64748b; font-size: 0.95rem;">Authentic tastes rooted in nature, ancient tribal heritage, and local organic farming.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🥞</div>
+            <h4 style="color: #0f766e; margin: 0 0 6px;">Dhuska with Chana Ghugni</h4>
+            <p style="font-size: 0.86rem; color: #475569; margin: 0;">Crisp deep-fried rice &amp; chana dal savory pancake served with spicy black gram curry and mint chutney.</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🫓</div>
+            <h4 style="color: #0f766e; margin: 0 0 6px;">Litti Chokha with Desi Ghee</h4>
+            <p style="font-size: 0.86rem; color: #475569; margin: 0;">Roasted whole-wheat dough balls stuffed with spiced roasted gram flour (sattu), dipped in pure cow ghee and mashed aubergine.</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🍄</div>
+            <h4 style="color: #0f766e; margin: 0 0 6px;">Rugda &amp; Khukhdi Curry</h4>
+            <p style="font-size: 0.86rem; color: #475569; margin: 0;">Exotic wild forest mushrooms harvested during monsoon from sal tree roots, slow-cooked in rich aromatic whole spices.</p>
+          </div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🍬</div>
+            <h4 style="color: #0f766e; margin: 0 0 6px;">Deoghar Khowa Peda</h4>
+            <p style="font-size: 0.86rem; color: #475569; margin: 0;">Revered condensed milk sweet roasted to perfection, an integral sacred prasad from the holy pilgrimage city of Baidyanath Dham.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restaurants List Section -->
+    <section class="section">
+      <div class="container">
+        
+        <!-- Filter Bar -->
+        <div class="hotel-filter-bar">
+          <div class="hotel-filter-grid" style="grid-template-columns: 2fr 1.5fr 1.5fr;">
+            
+            <div class="hotel-filter-group">
+              <label for="restoSearchInput">🔍 Search by Restaurant or Cuisine</label>
+              <input type="text" id="restoSearchInput" placeholder="e.g. Yellow Chilli, Dhuska, Baidyanath Satvik...">
+            </div>
+
+            <div class="hotel-filter-group">
+              <label for="restoDistrictSelect">📍 Destination / District</label>
+              <select id="restoDistrictSelect">
+                <option value="all">All Destinations</option>
+                <option value="Ranchi">Ranchi (Capital)</option>
+                <option value="Latehar">Latehar (Netarhat)</option>
+                <option value="Palamu">Palamu (Betla National Park)</option>
+                <option value="Ramgarh">Ramgarh (Patratu Lake)</option>
+                <option value="Deoghar">Deoghar (Pilgrimage Center)</option>
+              </select>
+            </div>
+
+            <div class="hotel-filter-group">
+              <label for="restoCuisineSelect">🍽️ Cuisine Type</label>
+              <select id="restoCuisineSelect">
+                <option value="all">All Cuisines</option>
+                <option value="Jharkhandi">Authentic Jharkhandi</option>
+                <option value="North Indian">North Indian &amp; Gourmet</option>
+                <option value="Satvik">Temple Satvik / Pure Veg</option>
+                <option value="Cafe">Cafe &amp; Comfort Food</option>
+                <option value="Multi-Cuisine">Multi-Cuisine &amp; Seafood</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+          <h3 style="color: #0f766e; margin: 0; font-size: 1.45rem;">Verified Dining Spots</h3>
+          <span id="restoCountBadge" style="background:#f1f5f9; padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.88rem; color:#0f766e;">
+            Loading dining spots...
+          </span>
+        </div>
+
+        <!-- Restaurants Grid -->
+        <div id="restaurantsListGrid" class="restaurants-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="restoEmptyState" class="hidden" style="text-align: center; padding: 60px 20px; background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 14px; margin-top: 20px;">
+          <div style="font-size: 3rem; margin-bottom: 10px;">🍽️🔍</div>
+          <h3 style="color: #0f766e; margin-bottom: 8px;">No restaurants match your selected filter</h3>
+          <p style="color: #64748b; max-width: 480px; margin: 0 auto 16px;">Try switching to All Destinations or clearing search keywords.</p>
+          <button type="button" class="btn btn-dark" onclick="resetRestoFilters()">Reset Filters</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern Footer -->
+  <footer class="modern-footer">
+    <div class="container">
+      <div class="footer-columns-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <div class="brand-emblem" style="width: 36px; height: 36px; font-size: 1.1rem;">🌿</div>
+            <strong style="color: #ffffff; font-size: 1.25rem;">Jharkhand Tourism</strong>
+          </div>
+          <p style="line-height: 1.6; color: #94a3b8; font-size: 0.88rem; margin-bottom: 16px;">
+            Official smart digital platform to promote responsible eco-tourism, pristine waterfalls, ancient sal forests, and indigenous tribal handicrafts of Jharkhand.
+          </p>
+          <div style="color: #cbd5e1; font-size: 0.85rem;">
+            📞 24/7 Helpline: <strong>1363</strong> / <strong>+91 94311 02345</strong>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Public Services</h4>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="packages.html">Holiday Packages</a></li>
+            <li><a href="hotels.html">Eco Resorts &amp; Stays</a></li>
+            <li><a href="restaurants.html">Restaurants &amp; Food</a></li>
+            <li><a href="plan-trip.html">Plan Your Trip</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Helplines</h4>
+          <ul>
+            <li>Tourist Police: 1363</li>
+            <li>Police SOS: 112</li>
+            <li>Email: info@jharkhandtourism.gov.in</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Food Safety</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6;">
+            All listed dining locations adhere to state food hygiene and safety standards. Pure vegetarian and satvik dining available.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div>© 2026 Smart Tourism Jharkhand Initiative • Vocal for Local • All Rights Reserved</div>
+        <a href="#top" style="color: #38bdf8; text-decoration: none;">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API_BASE = "http://127.0.0.1:3000";
+    var allRestaurants = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Toggle mobile menu
+    document.getElementById("mobileNavToggle").addEventListener("click", function() {
+      document.getElementById("travelNavMenu").classList.toggle("mobile-open");
+    });
+
+    // Session setup
+    function setupSession() {
+      var raw = localStorage.getItem("user");
+      var user = null;
+      try { user = raw ? JSON.parse(raw) : null; } catch (_e) {}
+
+      if (user && user.name) {
+        var top = document.getElementById("authNavSlotTop");
+        if (top) top.innerHTML = '<span style="color:#fde047; font-weight:700;">👤 ' + escapeHtml(user.name) + '</span>';
+        var main = document.getElementById("authNavSlotMain");
+        if (main) main.innerHTML = '<a href="my-bookings.html" class="btn btn-dark" style="color:#fff; padding:6px 14px; font-size:0.85rem;">📋 My Bookings</a>';
+      }
+    }
+
+    async function loadRestaurants() {
+      var grid = document.getElementById("restaurantsListGrid");
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#64748b;">⏳ Loading verified dining places across Jharkhand...</div>';
+
+      try {
+        var res = await fetch(API_BASE + "/api/restaurants");
+        if (!res.ok) throw new Error("Failed to load restaurants");
+        allRestaurants = await res.json();
+        applyFilters();
+      } catch (err) {
+        console.error("Error loading restaurants:", err);
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#dc2626;">Unable to load restaurants from server.</div>';
+      }
+    }
+
+    function applyFilters() {
+      var search = document.getElementById("restoSearchInput").value.trim().toLowerCase();
+      var district = document.getElementById("restoDistrictSelect").value.toLowerCase();
+      var cuisine = document.getElementById("restoCuisineSelect").value.toLowerCase();
+
+      var filtered = allRestaurants.filter(function(r) {
+        if (search) {
+          var text = (r.name + " " + r.district + " " + r.address + " " + (r.specialties || "") + " " + (r.cuisine || "")).toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+
+        if (district !== "all" && (r.district || "").toLowerCase() !== district) {
+          return false;
+        }
+
+        if (cuisine !== "all" && !(r.cuisine || "").toLowerCase().includes(cuisine)) {
+          return false;
+        }
+
+        return true;
+      });
+
+      renderRestaurants(filtered);
+    }
+
+    function renderRestaurants(list) {
+      var grid = document.getElementById("restaurantsListGrid");
+      var emptyState = document.getElementById("restoEmptyState");
+      var badge = document.getElementById("restoCountBadge");
+
+      badge.textContent = list.length + " dining spots available";
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list.map(function(r) {
+        return (
+          '<div class="resto-card">' +
+            '<div class="resto-img-wrap">' +
+              '<img src="' + escapeHtml(r.image_url) + '" alt="' + escapeHtml(r.name) + '">' +
+              '<span class="hotel-rating-badge" style="position:absolute; bottom:10px; left:10px;">★ ' + Number(r.rating).toFixed(1) + '</span>' +
+              '<span class="hotel-district-badge" style="position:absolute; top:10px; right:10px;">📍 ' + escapeHtml(r.district) + '</span>' +
+            '</div>' +
+            '<div class="resto-body">' +
+              '<h4 class="resto-title">' + escapeHtml(r.name) + '</h4>' +
+              '<div class="resto-cuisine">🍲 ' + escapeHtml(r.cuisine) + '</div>' +
+              '<div style="font-size:0.8rem; color:#64748b; margin-bottom:8px;">📌 ' + escapeHtml(r.address) + '</div>' +
+              '<div style="font-size:0.8rem; color:#64748b; margin-bottom:10px;">🕒 ' + escapeHtml(r.opening_hours) + ' • <strong style="color:#0f766e;">' + escapeHtml(r.price_range) + '</strong></div>' +
+              '<p class="resto-desc">' + escapeHtml(r.description) + '</p>' +
+              '<div class="resto-specialties">' +
+                '<strong>Signature Dishes:</strong> ' + escapeHtml(r.specialties) +
+              '</div>' +
+              '<div class="resto-footer">' +
+                '<span style="font-size:0.84rem; color:#475569;">📞 ' + escapeHtml(r.phone) + '</span>' +
+                '<a href="tel:' + encodeURIComponent(r.phone) + '" class="btn btn-dark" style="padding:6px 14px; font-size:0.82rem;">Call Table</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function resetRestoFilters() {
+      document.getElementById("restoSearchInput").value = "";
+      document.getElementById("restoDistrictSelect").value = "all";
+      document.getElementById("restoCuisineSelect").value = "all";
+      applyFilters();
+    }
+
+    document.getElementById("restoSearchInput").addEventListener("input", applyFilters);
+    document.getElementById("restoDistrictSelect").addEventListener("change", applyFilters);
+    document.getElementById("restoCuisineSelect").addEventListener("change", applyFilters);
+
+    setupSession();
+    loadRestaurants();
+  </script>
+</body>
+</html>

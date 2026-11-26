@@ -1,0 +1,8 @@
+node_modules
+tourism.db
+database.sqlite
+*.sqlite
+*.db
+seed-hotels-run.js
+scratch/
+.env
